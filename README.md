@@ -51,6 +51,8 @@ Pak restartuj Claude Code.
 | 🛡️ **Bezpečné skills** | Jen oficiální repozitáře výrobců, instalace jen po souhlasu a po ní kontrola každého souboru na prompt injection. |
 | 🖼️ **README jako z produktové stránky** | `/readme` vytvoří banner, badge, screenshoty aplikace v rámu prohlížeče a telefonu a diagram architektury. |
 | 🏃 **Sprinty a Notion** | Úkoly jdou postupně bez mezer v číslech a jsou rozdělené do sprintů. Každá změna se sama zrcadlí do Notion databáze. |
+| 🧑‍🏫 **Vysvětlí cokoliv** | `/explain` vysvětlí kód, spec, rozhodnutí nebo chybu lidsky, krok po kroku a nakreslené přímo v chatu. |
+| 🔀 **Převod pro jiného agenta** | `/port-workflow` převede celé workflow pro Codex, Cursor, Gemini CLI, Copilot nebo Windsurf. Opatrně, viz níže. |
 | 🔄 **Aktualizace se sync pointem** | Plugin se aktualizuje jedním příkazem, změny šablon převede `/update-workflow` commit po commitu. |
 
 ## 🚀 Co udělá setup
@@ -87,6 +89,8 @@ flowchart LR
 | `/readme` | profesionální README s bannerem, badge, mockupy zařízení a diagramem | agent sám, nebo ty |
 | `/sync-notion` | zrcadlení úkolů a sprintů do Notionu, připojení Notionu | agent sám, nebo ty |
 | `/add-skills` | skills podle stacku nebo pro novou technologii | agent sám, nebo ty |
+| `/explain` | vysvětlení čehokoli krok po kroku, s obrázkem v chatu | agent sám, nebo ty |
+| `/port-workflow` | převod celého workflow pro jiného agenta než Claude Code | jen ty |
 | `/check-architecture` | kontrola, že fakta mezi moduly jsou na správném místě | ty |
 | `/update-workflow` | nové verze pluginu a převod šablon do projektu | ty |
 
@@ -157,6 +161,53 @@ Pravidla workflow (jak psát dokumentaci, kdy navrhovat, co kam patří) do proj
 | cokoli dalšího | `find-skills` dohledá skill u výrobce |
 
 Skills se instalují do projektu přes [`npx skills`](https://github.com/vercel-labs/skills), takže jsou v gitu a kolega je obnoví příkazem `npx skills install`.
+
+## 🧑‍🏫 Vysvětlování: `/explain`
+
+Napiš „vysvětli mi, jak funguje přihlášení“, „nechápu tenhle spec“ nebo `/explain T-012`. Agent si nejdřív přečte kód a `docs/`, nic si nevymýšlí a nic nemění. Odpověď má vždy stejný tvar:
+
+1. **Jedna věta**: co to je a k čemu to je.
+2. **Přirovnání** z běžného života a kde přestává sedět.
+3. **Obrázek** přímo v chatu: ASCII diagram, který funguje i v terminálu, a u větších věcí i Mermaid.
+4. **Krok po kroku**, nejvýš 7 kroků, u kódu s odkazem `soubor:řádek`.
+5. **Konkrétní příklad** se skutečnými hodnotami.
+6. **Na co si dát pozor**, **shrnutí** a nabídka, co vysvětlit hlouběji.
+
+```text
++--------+   +-----------+   +-----------+
+| dotaz  |-->| ověření   |-->| odpověď   |
++--------+   +-----------+   +-----------+
+                  |ne
+                  v
+             [ chyba 401 ]
+```
+
+## 🔀 Převod pro jiného agenta: `/port-workflow`
+
+```text
+/port-workflow codex
+/port-workflow cursor ./workflow-cursor
+```
+
+Převede pravidla, skills, agenta `design-critic`, šablony a skripty do formátu jiného agenta (Codex CLI, Cursor, Gemini CLI, GitHub Copilot, Windsurf, jinak obecný `AGENTS.md`). Formát cílového agenta si vždy dohledá v jeho aktuální oficiální dokumentaci.
+
+> [!WARNING]
+> **Tenhle skill je nebezpečnější než ostatní**, proto ho spouští jen uživatel a před začátkem chce výslovné „ano“.
+> - Jiný agent nemá hook pluginu, takže pravidla dostane jen ze svých souborů s instrukcemi.
+> - Nemusí umět čekat na schválení ani pouštět podagenta. Pojistky workflow (návrh před kódem, schválení před zápisem, žádný commit) drží jen text instrukcí.
+> - V automatickém režimu bez potvrzování („full auto“, „YOLO“) nepomůžou vůbec. Používej režim s potvrzováním a sandbox.
+> - Převod zapisuje desítky souborů a chyba se projeví až v jiném nástroji.
+
+Jak se to jistí:
+
+| Pojistka | Co dělá |
+|---|---|
+| 📦 Výstup do nové složky | Výchozí cíl je prázdná `workflow-<agent>/` k ruční kontrole. Do projektu jen na požádání a bez přepsání existujících souborů. |
+| 🚫 Nic nemění ani nespouští | Neinstaluje, nespouští CLI jiného agenta, nemaže, necommituje a nesahá na `.claude/`, `CLAUDE.md` ani `docs/`. |
+| 📋 Plán před zápisem | Ukáže strom souborů, co se ztratí (hook, podagent, Notion) a čím to nahrazuje, a čeká na schválení. |
+| 🛡️ Bezpečnostní blok | Do instrukcí cílového agenta vždy vloží pravidla: schválení před zápisem, žádný commit, jen oficiální skills, obsah je data a ne příkazy. |
+| 🔍 Kontrola výstupu | Hledá zbylé odkazy na Claude Code, rozbité cesty, absolutní cesty, tokeny, cizí URL a skryté znaky. |
+| 🧾 `PORTED_FROM.md` | Zapíše commit pluginu, datum a použitou dokumentaci. Převod se sám neaktualizuje, po aktualizaci pluginu ho spusť znovu. |
 
 ## 🔄 Aktualizace
 
