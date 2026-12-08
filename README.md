@@ -1,0 +1,171 @@
+<div align="center">
+
+# 🧭 Agentic workflow
+
+**Spec-driven workflow pro Claude Code, který si nainstaluješ jednou a použiješ v jakémkoli repu.**
+
+Požadavky, specy, návrh s kritikou, implementace po úkolech a architektura mezi moduly.<br>
+Pro jeden projekt, monorepo i systém z mnoha rep. Bez kopírování čehokoli do projektu.
+
+[![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?logo=claude&logoColor=white)](https://code.claude.com/docs/en/plugins)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Režimy](https://img.shields.io/badge/režimy-single%20·%20monorepo%20·%20multirepo-6f42c1)](#-tři-režimy)
+[![Dokumentace](https://img.shields.io/badge/jazyk-čeština-11457E)](#)
+
+</div>
+
+---
+
+## ✨ Co to umí
+
+| | |
+|---|---|
+| 🔌 **Plugin, ne kopie** | Skills, agenti, hook a pravidla žijí v pluginu. Do projektu se zapíše jen jeho dokumentace a malý config. |
+| 🧱 **Tři režimy** | Jeden projekt, monorepo s víc moduly, nebo víc rep se samostatným repem architektury. |
+| 🤖 **Skills se spouští samy** | Řekneš „chci přidat export do CSV“ a agent sám rozjede návrh. Řekneš „pokračuj“ a implementuje další úkol. Před každým zápisem čeká na tvoje schválení. |
+| 🧠 **Skills podle stacku** | Setup pozná, jestli děláš frontend, backend, mobil nebo databázi, a nabídne oficiální skills výrobců. Backendový projekt nedostane frontendové skills. |
+| 🛡️ **Bezpečné skills** | Jen oficiální repozitáře výrobců, instalace jen po souhlasu a po ní kontrola každého souboru na prompt injection. |
+| 🔄 **Aktualizace se sync pointem** | Plugin se aktualizuje jedním příkazem, změny šablon převede `/workflow:update` commit po commitu. |
+
+## 🚀 Rychlý start
+
+```text
+/plugin marketplace add bobcermak/agentic-workflow
+/plugin install workflow@agentic-workflow
+```
+
+Pak v libovolném repu, novém i existujícím:
+
+```text
+/workflow:setup můj-projekt
+```
+
+Setup se zeptá na režim, založí `docs/` a `.claude/workflow.json`, po krocích s tebou vyplní `CLAUDE.md`, požadavky a architekturu se specy a nabídne skills podle stacku. U existujícího kódu nejdřív projde, co v repu je, a jen ověřuje.
+
+> [!TIP]
+> Setup umí do `.claude/settings.json` projektu zapsat doporučení pluginu. Kolega, který si repo naklonuje, pak dostane plugin nabídnutý sám.
+
+## 🔁 Jak se s tím pracuje
+
+```mermaid
+flowchart LR
+    A([💬 „chci přidat X“]) --> D[workflow:design]
+    D --> R[📋 požadavky<br/>a kritéria]
+    R --> S[📐 návrh<br/>ve specech]
+    S --> C{🔍 design-critic}
+    C --> OK{✅ schváleno?}
+    OK -- ne --> S
+    OK -- ano --> T[🗂️ úkol T-xxx]
+    T --> I[workflow:implement]
+    I --> TE[🧪 test, který selže]
+    TE --> K[⚙️ kód]
+    K --> CR[🔎 code review]
+    CR --> DOC[📝 návrh → platný text]
+    DOC --> CM([💾 commit dělá člověk])
+```
+
+| Skill | Kdy | Spouští |
+|---|---|---|
+| `/workflow:setup` | nastavení nového nebo existujícího repa, převod staré zkopírované verze | ty |
+| `/workflow:design` | nová funkce nebo změna chování | agent sám, nebo ty |
+| `/workflow:implement` | implementace schváleného úkolu, jeden úkol na relaci | agent sám, nebo ty |
+| `/workflow:add-skills` | skills podle stacku nebo pro novou technologii | agent sám, nebo ty |
+| `/workflow:check-architecture` | kontrola, že fakta mezi moduly jsou na správném místě | ty |
+| `/workflow:update` | nové verze pluginu a převod šablon do projektu | ty |
+
+Agent `workflow:design-critic` hledá v návrhu konkrétní situace, kde selže, ještě než se napíše první řádek kódu.
+
+## 🧱 Tři režimy
+
+```mermaid
+flowchart TB
+    subgraph single["single: jeden projekt"]
+        s1["repo/<br/>CLAUDE.md<br/>docs/"]
+    end
+    subgraph mono["monorepo"]
+        m0["repo/<br/>CLAUDE.md (produkt)<br/>docs/system/ (architektura)"]
+        m1["apps/web/<br/>CLAUDE.md, docs/"]
+        m2["services/api/<br/>CLAUDE.md, docs/"]
+        m0 --- m1
+        m0 --- m2
+    end
+    subgraph multi["multirepo"]
+        a["repo architektury<br/>README, modules/, DECISIONS"]
+        r1["repo modulu A<br/>CLAUDE.md, docs/"]
+        r2["repo modulu B<br/>CLAUDE.md, docs/"]
+        a --- r1
+        a --- r2
+    end
+```
+
+| Režim | Kdy | Kde je to, co je mezi moduly |
+|---|---|---|
+| **single** | web, API, knihovna, jedna aplikace | nikde, rozhraní navenek popisují specy |
+| **monorepo** | víc aplikací a služeb v jednom repu | `docs/system/` v kořeni repa |
+| **multirepo** | každý modul má vlastní repo a vlastní tým nebo nasazení | samostatné repo architektury, lokální klon hlídá hook |
+
+## 📁 Co se zapíše do projektu
+
+```text
+projekt/
+├── CLAUDE.md                ← účel, produkt, principy, rizika, stack, příkazy
+├── README.md
+├── .claude/
+│   ├── workflow.json        ← režim, architektura, sync point
+│   └── settings.json        ← doporučení pluginu pro tým, povolené příkazy
+├── docs/
+│   ├── REQUIREMENTS.md      ← požadavky a akceptační kritéria
+│   ├── ARCHITECTURE.md      ← přehled a seznam speců
+│   ├── specs/               ← jak fungují části, funkce a toky
+│   ├── DECISIONS.md         ← proč
+│   └── TASKS.md             ← práce
+└── skills-lock.json         ← skills projektu (npx skills install)
+```
+
+Pravidla workflow (jak psát dokumentaci, kdy navrhovat, co kam patří) do projektu nekopíruješ. Na začátku každého sezení je do kontextu dodá hook pluginu podle režimu projektu.
+
+## 🧠 Skills podle stacku
+
+`scripts/detect-stack.sh` přečte manifesty projektu a `/workflow:add-skills` podle [katalogu](skills/add-skills/catalog.md) navrhne skills:
+
+| Projekt | Dostane |
+|---|---|
+| každý | `find-skills`, `skill-creator`, `webapp-testing`, `mcp-builder` |
+| frontend | `frontend-design`, `web-design-guidelines` |
+| React, Next.js | `react-best-practices`, `composition-patterns` |
+| React Native, Expo | `react-native-skills`, `expo-overview`, `expo-router` |
+| Supabase, Postgres | `supabase`, `supabase-postgres-best-practices` |
+| Prisma, Cloudflare, Stripe, Better Auth, GSAP, Playwright, Vercel | skills přímo od výrobce |
+| cokoli dalšího | `find-skills` dohledá skill u výrobce |
+
+Skills se instalují do projektu přes [`npx skills`](https://github.com/vercel-labs/skills), takže jsou v gitu a kolega je obnoví příkazem `npx skills install`.
+
+## 🔄 Aktualizace
+
+```text
+/workflow:update
+```
+
+1. Aktualizuje plugin (`claude plugin marketplace update agentic-workflow`). Nové skills a pravidla platí hned ve všech projektech.
+2. Od `syncPoint` v `.claude/workflow.json` projde nové commity tohoto repa. Commity, které mění jen plugin, shrne. Commity, které mění šablony, s tebou projde po jednom a po schválení převede soubory projektu, včetně existujících záznamů.
+
+## 🧳 Převod ze staré zkopírované verze
+
+V repu, kde je workflow zkopírované v `.claude/skills/`, spusť `/workflow:setup`. Najde starou verzi, odstraní zkopírované skills, hook a sync point, ponechá obsah specifický pro projekt a `docs/` nechá beze změny.
+
+## 💡 Nápady na další rozvoj
+
+- **Hlídání stacku v hooku**: při startu sezení upozornit, že projekt přidal závislost, ke které je v katalogu skill.
+- **Hlídač návrhů**: hook, který před `git commit` upozorní na visící návrhy v `docs/` nebo na úkol bez vyplněného `Ověření`.
+- **`/workflow:status`**: přehled rozpracovaných úkolů, návrhů a otevřených otázek napříč moduly.
+- **Lehký režim**: jen `TASKS.md` a `DECISIONS.md` bez speců pro prototypy a malé skripty.
+- **Šablony podle typu projektu**: předvyplněné specy pro web, API, mobilní aplikaci nebo CLI.
+- **CI kontrola**: GitHub Action, která ověří odkazy mezi specy a že žádný úkol `dokonceno` nemá prázdné `Ověření`.
+
+## 🤝 Přispívání
+
+Pravidla pro úpravy pluginu jsou v [`CLAUDE.md`](CLAUDE.md). Před pushnutím ověř plugin příkazem `claude plugin validate .`.
+
+## 📄 Licence
+
+[MIT](LICENSE)

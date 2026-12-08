@@ -1,0 +1,13 @@
+{
+  "name": "workflow",
+  "displayName": "Agentic workflow",
+  "description": "Spec-driven agentic workflow pro Claude Code: setup projektu, požadavky, specy, návrh s kritikou, implementace po úkolech, architektura mezi moduly a skills podle stacku.",
+  "author": {
+    "name": "bobcermak",
+    "url": "https://github.com/bobcermak"
+  },
+  "homepage": "https://github.com/bobcermak/agentic-workflow",
+  "repository": "https://github.com/bobcermak/agentic-workflow",
+  "license": "MIT",
+  "keywords": ["workflow", "spec-driven", "design", "implementation", "architecture", "monorepo", "multi-repo", "skills"]
+}

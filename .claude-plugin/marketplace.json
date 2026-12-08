@@ -1,0 +1,17 @@
+{
+  "name": "agentic-workflow",
+  "description": "Spec-driven agentic workflow pro Claude Code: požadavky, specy, návrh, implementace a architektura pro jeden projekt, monorepo i víc rep.",
+  "owner": {
+    "name": "bobcermak",
+    "url": "https://github.com/bobcermak"
+  },
+  "plugins": [
+    {
+      "name": "workflow",
+      "source": "./",
+      "description": "Setup, návrh, implementace a synchronizace architektury pro libovolný projekt. Skills podle stacku projektu.",
+      "category": "development",
+      "keywords": ["workflow", "specs", "design", "implementation", "architecture", "monorepo", "skills"]
+    }
+  ]
+}
