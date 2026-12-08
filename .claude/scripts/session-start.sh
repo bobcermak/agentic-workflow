@@ -20,7 +20,7 @@ done
 if [ -z "$root" ]; then
   # Without workflow.json, a sync point or the old status hook means the old copied workflow.
   if [ -f "$start/.claude/workflow-sync-point" ] || [ -f "$start/.claude/hooks/architecture-status.sh" ]; then
-    echo "V projektu je stará zkopírovaná verze agentic workflow. Když uživatel pracuje s workflow nebo dokumentací, nabídni převod na plugin přes /workflow:setup-workflow."
+    echo "V projektu je stará zkopírovaná verze agentic workflow. Když uživatel pracuje s workflow nebo dokumentací, nabídni převod na plugin přes /setup-workflow."
   fi
   exit 0
 fi
@@ -67,9 +67,9 @@ fi
 echo
 echo "## Stav"
 
-# Unfinished setup: templates keep this marker until /workflow:setup-workflow fills them.
+# Unfinished setup: templates keep this marker until /setup-workflow fills them.
 if grep -qs "workflow:setup-pending" "$root/CLAUDE.md"; then
-  echo "- CLAUDE.md je zatím šablona. Než začneš s jinou prací, upozorni uživatele, ať spustí /workflow:setup-workflow."
+  echo "- CLAUDE.md je zatím šablona. Než začneš s jinou prací, upozorni uživatele, ať spustí /setup-workflow."
 elif [ "$mode" = "single" ]; then
   echo "- Workflow je nastavené, nic k hlášení."
 fi
@@ -78,7 +78,7 @@ if [ "$mode" = "monorepo" ]; then
   if [ -d "$root/$system_docs" ]; then
     echo "- Architektura systému: $root/$system_docs"
   else
-    echo "- Složka architektury $system_docs neexistuje. Nabídni /workflow:setup-workflow."
+    echo "- Složka architektury $system_docs neexistuje. Nabídni /setup-workflow."
   fi
 fi
 

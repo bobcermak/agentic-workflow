@@ -1,4 +1,4 @@
-<!-- workflow:setup-pending: tuhle řádku odstraní /workflow:setup-workflow -->
+<!-- workflow:setup-pending: tuhle řádku odstraní /setup-workflow -->
 # <název>
 
 <Jedna nebo dvě věty: co projekt dělá a co do něj nepatří.>

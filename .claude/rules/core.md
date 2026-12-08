@@ -28,6 +28,11 @@ Platí pro každý kód, který napíšeš nebo upravíš, pokud sekce `Styl kó
 - Soubor končí posledním řádkem kódu, bez prázdného řádku a bez znaku konce řádku na konci.
 - Skupinu importů odděl od kódu jedním prázdným řádkem.
 
+## Úkoly, sprinty a Notion
+- ID úkolů v `docs/TASKS.md` jdou postupně bez mezer: nové ID = nejvyšší existující + 1, včetně úkolů `T-xxxH`. Nic nevynechávej, nerezervuj ani nemaž.
+- Úkoly jsou ve sprintech (`## Sprint N (od až do)`) nebo v `## Backlog`. Do kterého sprintu nový úkol patří, se zeptej. Pravidla sprintů jsou v hlavičce `docs/TASKS.md`.
+- Když má `.claude/workflow.json` klíč `notionTasksDatabase`, po každé změně úkolů spusť skill `workflow:sync-notion` pro změněné úkoly. Když Notion není dostupný, řekni to jednou větou a pokračuj, zrcadlo se dohoní později.
+
 ## Změna rozhodnutí
 Přidej záznam do `docs/DECISIONS.md`. Když se tím mění aktuální chování nebo klíčové rozhodnutí, uprav i dotčený spec, `docs/ARCHITECTURE.md` nebo `CLAUDE.md`.
 

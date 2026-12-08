@@ -27,7 +27,9 @@ Podle režimu zjisti:
 - monorepo: seznam modulů a jejich složky, složka architektury,
 - multirepo: repo architektury (`owner/název`), větev (výchozí `main`), cesta k lokálnímu klonu (výchozí `../<název>`), název tohoto modulu. Když repo architektury ještě neexistuje, nabídni ho založit lokálně ze `templates/system/` (vytvoření repa na GitHubu jen na výslovnou žádost).
 
-Dále zjisti jazyk dokumentace a kódu (výchozí: dokumentace česky, kód anglicky).
+Dále zjisti jazyk dokumentace a kódu (výchozí: dokumentace česky, kód anglicky), délku sprintu (výchozí 14 dní), začátek a cíl prvního sprintu.
+
+**Notion.** Zjisti, jestli jsou dostupné nástroje Notion MCP. Když ne, zkus server znovu připojit a jinak nabídni připojení podle skillu `workflow:sync-notion` (krok 2). Když je Notion dostupný, zeptej se, jestli do něj zrcadlit úkoly, a domluv databázi podle stejného kroku (nová na vybrané stránce, nebo existující; u monorepa a víc rep doporuč jednu společnou s vlastností `Modul`). Když se Notion připojit nepodaří, pokračuj bez něj a řekni, že ho jde doplnit později skillem `/sync-notion`.
 
 ## 3. Kostra
 Navrhni, co se vytvoří, a po schválení to vytvoř. Existující soubory nepřepisuj, jen doplň, co chybí.
@@ -40,11 +42,15 @@ Navrhni, co se vytvoří, a po schválení to vytvoř. Existující soubory nep�
     "systemDocs": "<jen monorepo, výchozí docs/system>",
     "architectureRepo": "<jen multirepo, owner/název>",
     "architectureBranch": "<jen multirepo, výchozí main>",
-    "architecturePath": "<jen multirepo, relativní cesta ke klonu>"
+    "architecturePath": "<jen multirepo, relativní cesta ke klonu>",
+    "sprintDays": "<délka sprintu ve dnech, výchozí 14>",
+    "notionTasksDatabase": "<ID nebo URL databáze úkolů v Notionu, když je nastavená>"
   }
   ```
   Nepotřebné klíče vynech.
-- `.claude/workflow-sync-point`: jen hash commitu pluginu, ze kterého jsou zapisované šablony, bez konce řádku. Zjisti ho přes `bash "${CLAUDE_PLUGIN_ROOT}/.claude/scripts/plugin-version.sh"`. Když skript nic nevypíše, soubor nezakládej a řekni, že ho doplní `/workflow:update-workflow`. V monorepu je jen v kořeni.
+- `.claude/workflow-sync-point`: jen hash commitu pluginu, ze kterého jsou zapisované šablony, bez konce řádku. Zjisti ho přes `bash "${CLAUDE_PLUGIN_ROOT}/.claude/scripts/plugin-version.sh"`. Když skript nic nevypíše, soubor nezakládej a řekni, že ho doplní `/update-workflow`. V monorepu je jen v kořeni.
+- `docs/TASKS.md` ze šablony doplň o první sprint: číslo 1, domluvené období a cíl.
+- Když je domluvený Notion, založ nebo zkontroluj databázi a po zápisu `docs/TASKS.md` spusť `workflow:sync-notion`.
 - Single: `templates/project/` do kořene repa (`CLAUDE.md`, `README.md`, `docs/`).
 - Monorepo: `templates/project/` do složky každého modulu, `templates/system/` do složky architektury a kořenový `CLAUDE.md` jen se sekcemi `Produkt`, `Principy`, `Názvosloví`, `Jazyk` a seznamem modulů. `.claude/workflow.json` je jen v kořeni.
 - Multirepo: `templates/project/` do kořene repa. Když se zakládá repo architektury, `templates/system/` do jeho klonu.
@@ -68,7 +74,7 @@ Jen když průzkum našel starou zkopírovanou verzi. Ukaž, co se odstraní, a 
 - obsah specifický pro produkt (`Produkt`, `Principy`, `Názvosloví`, `Jazyk`) v `CLAUDE.md` zachovej v sekcích podle `templates/project/CLAUDE.md`,
 - vlastní úpravy, které modul ve zkopírovaných skills udělal a které plugin nemá, ukaž uživateli a zeptej se, jestli je přenést do `CLAUDE.md` projektu.
 
-`docs/` s obsahem modulu se nemění. Odhadni režim (stará verze = multirepo, repo architektury podle textu v `CLAUDE.md`).
+`docs/` s obsahem modulu se nemění, jen `docs/TASKS.md` navrhni převést na sprinty: existující úkoly rozděl s uživatelem do sprintů nebo backlogu a ověř, že ID jdou bez mezer. Mezery v existující řadě nepřečíslovávej, jen je uživateli ukaž; nová ID pokračují od nejvyššího. Odhadni režim (stará verze = multirepo, repo architektury podle textu v `CLAUDE.md`).
 
 ## 5. Výběr obsahu
 Ukaž stav souborů a zeptej se, co vyplnit: `CLAUDE.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md` se specy, skills, nebo víc z nich. Pořadí je pevné: `CLAUDE.md`, `docs/REQUIREMENTS.md` (volitelný), `docs/ARCHITECTURE.md`, skills. Krok nejde udělat, dokud není hotový předchozí povinný krok. V monorepu postupuj po modulech.
@@ -99,7 +105,9 @@ Spusť skill `workflow:add-skills`.
 ## 6. Závěr
 Uveď změněné soubory (u multirepo zvlášť v repu architektury), co zůstalo otevřené a jak dál:
 - změny chování navrhuje `workflow:design` (stačí říct, co chceš přidat), implementuje `workflow:implement`,
-- `/workflow:update-workflow` přenese nové verze šablon do projektu,
-- `/workflow:check-architecture` hlídá, že fakta mezi moduly jsou na správném místě (monorepo, multirepo).
+- `/update-workflow` přenese nové verze šablon do projektu,
+- `/readme` vytvoří profesionální README s mockupy,
+- `/sync-notion` dorovná úkoly v Notionu (běží i samo po každé změně úkolů),
+- `/check-architecture` hlídá, že fakta mezi moduly jsou na správném místě (monorepo, multirepo).
 
 Připomeň commit; u multirepo nejdřív repo architektury, pak modul.

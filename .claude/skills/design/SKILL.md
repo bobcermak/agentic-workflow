@@ -21,9 +21,9 @@ Zeptej se, co má změna dělat a co je mimo rozsah. Pak urči velikost a ověř
 Když se během návrhu ukáže, že malá změna mění chování, které je vidět navenek, řekni to uživateli a pokračuj jako funkce.
 
 Malá změna, která se netýká sekce `Rizika` ani `Principy` v `CLAUDE.md` ani rozhraní s jiným modulem, jde zkráceně:
-1. Ukaž celý návrh najednou: změny speců, případná rozhodnutí a úkol s `Hotovo když` a `Ověření → Plán`. Ptej se jen na to, co z dokumentace a kódu neplyne. Když se ukáže, že se změna některé z těch oblastí týká, řekni to a pokračuj plnou cestou.
+1. Ukaž celý návrh najednou: změny speců, případná rozhodnutí, sprint a úkol s `Hotovo když` a `Ověření → Plán`. Ptej se jen na to, co z dokumentace a kódu neplyne. Když se ukáže, že se změna některé z těch oblastí týká, řekni to a pokračuj plnou cestou.
 2. Zastav se a počkej na výslovné schválení. Dotaz ani dílčí souhlas nejsou schválení. Do té doby nic nezapisuj.
-3. Zapiš návrhy podle `docs/specs/_template.md`, nový spec ve stavu `schváleno`, rozhodnutí ve stavu `Platí` a úkol ve stavu `nezahajeno` s datem a tím, kdo návrh schválil, v `Poznámky`. Dotčené specy a rozhodnutí mají úkol ve `Vazby`. Pokračuj krokem 9.
+3. Zapiš návrhy podle `docs/specs/_template.md`, nový spec ve stavu `schváleno`, rozhodnutí ve stavu `Platí` a úkol ve stavu `nezahajeno` (další ID bez mezer, do sprintu, který s uživatelem domluvíš v kroku 1) s datem a tím, kdo návrh schválil, v `Poznámky`. Dotčené specy a rozhodnutí mají úkol ve `Vazby`. Když je nastavený Notion, spusť `workflow:sync-notion`. Pokračuj krokem 9.
 
 Jinak pokračuj plnou cestou. Úkol vznikne až po schválení návrhu v kroku 8.
 
@@ -52,15 +52,16 @@ Malá změna, která se vejde do jedné relace, bude jedním úkolem podle vzoru
 - Každý návrh patří právě jednomu podúkolu, který ho uvede v `Rozsah` (`<spec>.md#<sekce>`). Návrh, který se do jednoho podúkolu nevejde, rozděl na víc bloků.
 - Co musí být hotové dřív, patří do `Závislosti`.
 
-Ukaž uživateli podúkoly, jejich kritéria a závislosti. Zeptej se, jestli rozdělení není moc hrubé nebo jemné a jestli sedí závislosti. Počkej na schválení.
+Ukaž uživateli podúkoly, jejich kritéria, závislosti a navržené ID (postupně od nejvyššího existujícího + 1, bez mezer). Zeptej se, jestli rozdělení není moc hrubé nebo jemné, jestli sedí závislosti a do kterého sprintu úkoly patří (aktuální, další, nebo backlog; podúkoly mohou být v různých sprintech). Počkej na schválení.
 
 ## 8. Zápis
 Zapisuj v tomto pořadí:
-1. urči ID úkolu podle `docs/TASKS.md` a uveď ho ve `Vazby` dotčených speců a rozhodnutí,
+1. urči ID úkolu podle `docs/TASKS.md` (nejvyšší existující + 1, bez mezer) a uveď ho ve `Vazby` dotčených speců a rozhodnutí,
 2. požadavky přepni na `schváleno` s datem a jménem,
 3. rozhodnutí v `docs/DECISIONS.md` přepni na `Platí`,
 4. nové specy přepni na `schváleno`,
-5. založ úkol ve stavu `nezahajeno` a do `Poznámky` zapiš datum a kdo návrh schválil. U funkce je to nadřazený úkol s `Rizika` a `Rozhraní` a jeho podúkoly, u úkolu bez podúkolů vyplň `Hotovo když` a `Ověření → Plán`. Tím je úkol uvolněný k implementaci.
+5. založ úkol ve stavu `nezahajeno` a do `Poznámky` zapiš datum a kdo návrh schválil. U funkce je to nadřazený úkol s `Rizika` a `Rozhraní` a jeho podúkoly, u úkolu bez podúkolů vyplň `Hotovo když` a `Ověření → Plán`. Úkoly zapiš do domluveného sprintu nebo backlogu (když sprint ještě neexistuje, založ ho podle pravidel v `docs/TASKS.md`). Tím je úkol uvolněný k implementaci,
+6. když je nastavený Notion, spusť skill `workflow:sync-notion` pro nové úkoly.
 
 ## 9. Závěr
 Uveď změněné soubory, úkol a co zůstalo otevřené. Nabídni, že implementaci rovnou spustíš skillem `workflow:implement` (ideálně v nové relaci).

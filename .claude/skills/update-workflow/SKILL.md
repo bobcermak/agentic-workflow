@@ -11,7 +11,7 @@ Neměň kód projektu. Nic nezapisuj, dokud uživatel neschválí plán daného 
 ## 1. Příprava
 - Repo pluginu je v `repository` v `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`, hlavní větev zjisti přes GitHub.
 - Když je tohle repo samotné repo pluginu, řekni to uživateli a skonči.
-- Přečti `.claude/workflow.json` a `.claude/workflow-sync-point`. Když `workflow.json` neexistuje, doporuč `/workflow:setup-workflow` a skonči.
+- Přečti `.claude/workflow.json` a `.claude/workflow-sync-point`. Když `workflow.json` neexistuje, doporuč `/setup-workflow` a skonči.
 - Když GitHub není dostupný (`gh` ani GitHub MCP), řekni to uživateli a skonči.
 
 **Aktualizace pluginu.** Zeptej se, jestli aktualizovat plugin, a po souhlasu spusť `claude plugin marketplace update agentic-workflow` a pak `claude plugin update workflow@agentic-workflow` (samotná aktualizace marketplace plugin nepřeinstaluje). Řekni uživateli, ať pak spustí `/reload-plugins` nebo začne nové sezení, a až potom pokračuj, aby šablony odpovídaly nové verzi. Když plugin aktualizovat nechce, pokračuj se stávající verzí.

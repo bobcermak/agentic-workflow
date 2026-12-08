@@ -6,7 +6,7 @@ argument-hint: <T-xxx>
 
 Implementuj: $ARGUMENTS
 
-Když ID chybí, najdi v `docs/TASKS.md` úkoly ve stavu `nezahajeno` se splněnými závislostmi, navrhni uživateli jeden a počkej na potvrzení.
+Když ID chybí, najdi v `docs/TASKS.md` úkoly ve stavu `nezahajeno` se splněnými závislostmi, přednostně z aktuálního sprintu, navrhni uživateli jeden a počkej na potvrzení. Když aktuální sprint skončil, nejdřív s uživatelem domluv přesun nedokončených úkolů podle pravidel sprintů v `docs/TASKS.md`.
 
 Jeden běh implementuje jeden úkol. Pak skonči, aby uživatel commitnul a další úkol začal v nové relaci.
 
@@ -38,8 +38,9 @@ Spusť `/code-review` a oprav potvrzené nálezy. Pak znovu spusť kontroly.
 - V režimech monorepo a víc rep projdi každý nový fakt testem z pravidel workflow. Co je mezi moduly, zapiš do architektury systému a v modulu na to odkaž.
 - U úkolu bez rodiče přepni nový spec na `platí` a úkol odeber z `Vazby`.
 - Vyplň `Ověření` a úkol přepni na `dokonceno`.
+- Když je nastavený Notion, spusť skill `workflow:sync-notion` pro změněné úkoly.
 
 Když byl tohle poslední podúkol, zkontroluj, že v dokumentaci nezůstal žádný návrh nadřazeného úkolu. Požadavky a nové specy funkce přepni na `platí`, nadřazený úkol odeber z `Vazby` a přepni na `dokonceno`.
 
 ## 6. Závěr
-Uveď, co je hotové, výsledky kontrol a co zůstalo otevřené. Doporuč commit. Když zbývají podúkoly, řekni, že další spustíš v nové relaci, stačí napsat „pokračuj“ nebo `/workflow:implement T-xxx`.
+Uveď, co je hotové, výsledky kontrol a co zůstalo otevřené. Doporuč commit. Když zbývají podúkoly, řekni, že další spustíš v nové relaci, stačí napsat „pokračuj“ nebo `/implement T-xxx`.

@@ -16,6 +16,30 @@ Pro jeden projekt, monorepo i systém z mnoha rep. Bez kopírování čehokoli d
 
 ---
 
+## ⚡ Instalace a setup
+
+**1. Stažení pluginu** (jednou na počítači). Vlož do Claude Code:
+
+```text
+/plugin marketplace add bobcermak/agentic-workflow
+/plugin install workflow@agentic-workflow
+```
+
+Pak restartuj Claude Code.
+
+**2. Setup projektu** (jednou na repo). Otevři Claude Code ve složce projektu a vlož:
+
+```text
+/setup-workflow název-projektu
+```
+
+**3. Práce.** Napiš, co chceš („chci přidat export do CSV“), a pak „pokračuj“. Agent sám navrhne, naimplementuje a zapíše úkoly do sprintu i do Notionu.
+
+> [!TIP]
+> Aktualizace workflow v projektu: `/update-workflow`. Z terminálu jde plugin nainstalovat i takhle: `claude plugin marketplace add bobcermak/agentic-workflow && claude plugin install workflow@agentic-workflow`.
+
+---
+
 ## ✨ Co to umí
 
 | | |
@@ -25,22 +49,13 @@ Pro jeden projekt, monorepo i systém z mnoha rep. Bez kopírování čehokoli d
 | 🤖 **Skills se spouští samy** | Řekneš „chci přidat export do CSV“ a agent sám rozjede návrh. Řekneš „pokračuj“ a implementuje další úkol. Před každým zápisem čeká na tvoje schválení. |
 | 🧠 **Skills podle stacku** | Setup pozná, jestli děláš frontend, backend, mobil nebo databázi, a nabídne oficiální skills výrobců. Backendový projekt nedostane frontendové skills. |
 | 🛡️ **Bezpečné skills** | Jen oficiální repozitáře výrobců, instalace jen po souhlasu a po ní kontrola každého souboru na prompt injection. |
-| 🔄 **Aktualizace se sync pointem** | Plugin se aktualizuje jedním příkazem, změny šablon převede `/workflow:update-workflow` commit po commitu. |
+| 🖼️ **README jako z produktové stránky** | `/readme` vytvoří banner, badge, screenshoty aplikace v rámu prohlížeče a telefonu a diagram architektury. |
+| 🏃 **Sprinty a Notion** | Úkoly jdou postupně bez mezer v číslech a jsou rozdělené do sprintů. Každá změna se sama zrcadlí do Notion databáze. |
+| 🔄 **Aktualizace se sync pointem** | Plugin se aktualizuje jedním příkazem, změny šablon převede `/update-workflow` commit po commitu. |
 
-## 🚀 Rychlý start
+## 🚀 Co udělá setup
 
-```text
-/plugin marketplace add bobcermak/agentic-workflow
-/plugin install workflow@agentic-workflow
-```
-
-Pak v libovolném repu, novém i existujícím:
-
-```text
-/workflow:setup-workflow můj-projekt
-```
-
-Setup se zeptá na režim, založí `docs/` a `.claude/workflow.json`, po krocích s tebou vyplní `CLAUDE.md`, požadavky a architekturu se specy a nabídne skills podle stacku. U existujícího kódu nejdřív projde, co v repu je, a jen ověřuje.
+Setup se zeptá na režim, založí `docs/`, `.claude/workflow.json` a `.claude/workflow-sync-point`, domluví délku sprintů a Notion databázi úkolů (když Notion MCP není připojený, pomůže ho připojit), po krocích s tebou vyplní `CLAUDE.md`, požadavky a architekturu se specy a nabídne skills podle stacku. U existujícího kódu nejdřív projde, co v repu je, a jen ověřuje.
 
 > [!TIP]
 > Setup umí do `.claude/settings.json` projektu zapsat doporučení pluginu. Kolega, který si repo naklonuje, pak dostane plugin nabídnutý sám.
@@ -49,14 +64,14 @@ Setup se zeptá na režim, založí `docs/` a `.claude/workflow.json`, po krocí
 
 ```mermaid
 flowchart LR
-    A([💬 „chci přidat X“]) --> D[workflow:design]
+    A([💬 „chci přidat X“]) --> D[/design]
     D --> R[📋 požadavky<br/>a kritéria]
     R --> S[📐 návrh<br/>ve specech]
     S --> C{🔍 design-critic}
     C --> OK{✅ schváleno?}
     OK -- ne --> S
-    OK -- ano --> T[🗂️ úkol T-xxx]
-    T --> I[workflow:implement]
+    OK -- ano --> T[🗂️ úkol T-xxx<br/>ve sprintu + Notion]
+    T --> I[/implement]
     I --> TE[🧪 test, který selže]
     TE --> K[⚙️ kód]
     K --> CR[🔎 code review]
@@ -66,12 +81,14 @@ flowchart LR
 
 | Skill | Kdy | Spouští |
 |---|---|---|
-| `/workflow:setup-workflow` | nastavení nového nebo existujícího repa, převod staré zkopírované verze | ty |
-| `/workflow:design` | nová funkce nebo změna chování | agent sám, nebo ty |
-| `/workflow:implement` | implementace schváleného úkolu, jeden úkol na relaci | agent sám, nebo ty |
-| `/workflow:add-skills` | skills podle stacku nebo pro novou technologii | agent sám, nebo ty |
-| `/workflow:check-architecture` | kontrola, že fakta mezi moduly jsou na správném místě | ty |
-| `/workflow:update-workflow` | nové verze pluginu a převod šablon do projektu | ty |
+| `/setup-workflow` | nastavení nového nebo existujícího repa, převod staré zkopírované verze | ty |
+| `/design` | nová funkce nebo změna chování | agent sám, nebo ty |
+| `/implement` | implementace schváleného úkolu, jeden úkol na relaci | agent sám, nebo ty |
+| `/readme` | profesionální README s bannerem, badge, mockupy zařízení a diagramem | agent sám, nebo ty |
+| `/sync-notion` | zrcadlení úkolů a sprintů do Notionu, připojení Notionu | agent sám, nebo ty |
+| `/add-skills` | skills podle stacku nebo pro novou technologii | agent sám, nebo ty |
+| `/check-architecture` | kontrola, že fakta mezi moduly jsou na správném místě | ty |
+| `/update-workflow` | nové verze pluginu a převod šablon do projektu | ty |
 
 Agent `workflow:design-critic` hledá v návrhu konkrétní situace, kde selže, ještě než se napíše první řádek kódu.
 
@@ -119,7 +136,7 @@ projekt/
 │   ├── ARCHITECTURE.md      ← přehled a seznam speců
 │   ├── specs/               ← jak fungují části, funkce a toky
 │   ├── DECISIONS.md         ← proč
-│   └── TASKS.md             ← práce
+│   └── TASKS.md             ← úkoly po sprintech, ID bez mezer
 └── skills-lock.json         ← skills projektu (npx skills install)
 ```
 
@@ -127,7 +144,7 @@ Pravidla workflow (jak psát dokumentaci, kdy navrhovat, co kam patří) do proj
 
 ## 🧠 Skills podle stacku
 
-`.claude/scripts/detect-stack.sh` přečte manifesty projektu a `/workflow:add-skills` podle [katalogu](.claude/skills/add-skills/catalog.md) navrhne skills:
+`.claude/scripts/detect-stack.sh` přečte manifesty projektu a `/add-skills` podle [katalogu](.claude/skills/add-skills/catalog.md) navrhne skills:
 
 | Projekt | Dostane |
 |---|---|
@@ -144,7 +161,7 @@ Skills se instalují do projektu přes [`npx skills`](https://github.com/vercel-
 ## 🔄 Aktualizace
 
 ```text
-/workflow:update-workflow
+/update-workflow
 ```
 
 1. Aktualizuje plugin (`claude plugin marketplace update agentic-workflow` a `claude plugin update workflow@agentic-workflow`). Nové skills a pravidla platí hned ve všech projektech.
@@ -152,13 +169,13 @@ Skills se instalují do projektu přes [`npx skills`](https://github.com/vercel-
 
 ## 🧳 Převod ze staré zkopírované verze
 
-V repu, kde je workflow zkopírované v `.claude/skills/`, spusť `/workflow:setup-workflow`. Najde starou verzi, odstraní zkopírované skills, hook a sync point, ponechá obsah specifický pro projekt a `docs/` nechá beze změny.
+V repu, kde je workflow zkopírované v `.claude/skills/`, spusť `/setup-workflow`. Najde starou verzi, odstraní zkopírované skills, hook a sync point, ponechá obsah specifický pro projekt a `docs/` nechá beze změny.
 
 ## 💡 Nápady na další rozvoj
 
 - **Hlídání stacku v hooku**: při startu sezení upozornit, že projekt přidal závislost, ke které je v katalogu skill.
 - **Hlídač návrhů**: hook, který před `git commit` upozorní na visící návrhy v `docs/` nebo na úkol bez vyplněného `Ověření`.
-- **`/workflow:status`**: přehled rozpracovaných úkolů, návrhů a otevřených otázek napříč moduly.
+- **`/status`**: přehled rozpracovaných úkolů, návrhů a otevřených otázek napříč moduly.
 - **Lehký režim**: jen `TASKS.md` a `DECISIONS.md` bez speců pro prototypy a malé skripty.
 - **Šablony podle typu projektu**: předvyplněné specy pro web, API, mobilní aplikaci nebo CLI.
 - **CI kontrola**: GitHub Action, která ověří odkazy mezi specy a že žádný úkol `dokonceno` nemá prázdné `Ověření`.
