@@ -8,7 +8,7 @@ Požadavky, specy, návrh s kritikou, implementace po úkolech a architektura me
 Pro jeden projekt, monorepo i systém z mnoha rep. Bez kopírování čehokoli do projektu.
 
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?logo=claude&logoColor=white)](https://code.claude.com/docs/en/plugins)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.txt)
 [![Režimy](https://img.shields.io/badge/režimy-single%20·%20monorepo%20·%20multirepo-6f42c1)](#-tři-režimy)
 [![Dokumentace](https://img.shields.io/badge/jazyk-čeština-11457E)](#)
 
@@ -25,7 +25,7 @@ Pro jeden projekt, monorepo i systém z mnoha rep. Bez kopírování čehokoli d
 | 🤖 **Skills se spouští samy** | Řekneš „chci přidat export do CSV“ a agent sám rozjede návrh. Řekneš „pokračuj“ a implementuje další úkol. Před každým zápisem čeká na tvoje schválení. |
 | 🧠 **Skills podle stacku** | Setup pozná, jestli děláš frontend, backend, mobil nebo databázi, a nabídne oficiální skills výrobců. Backendový projekt nedostane frontendové skills. |
 | 🛡️ **Bezpečné skills** | Jen oficiální repozitáře výrobců, instalace jen po souhlasu a po ní kontrola každého souboru na prompt injection. |
-| 🔄 **Aktualizace se sync pointem** | Plugin se aktualizuje jedním příkazem, změny šablon převede `/workflow:update` commit po commitu. |
+| 🔄 **Aktualizace se sync pointem** | Plugin se aktualizuje jedním příkazem, změny šablon převede `/workflow:update-workflow` commit po commitu. |
 
 ## 🚀 Rychlý start
 
@@ -37,7 +37,7 @@ Pro jeden projekt, monorepo i systém z mnoha rep. Bez kopírování čehokoli d
 Pak v libovolném repu, novém i existujícím:
 
 ```text
-/workflow:setup můj-projekt
+/workflow:setup-workflow můj-projekt
 ```
 
 Setup se zeptá na režim, založí `docs/` a `.claude/workflow.json`, po krocích s tebou vyplní `CLAUDE.md`, požadavky a architekturu se specy a nabídne skills podle stacku. U existujícího kódu nejdřív projde, co v repu je, a jen ověřuje.
@@ -66,12 +66,12 @@ flowchart LR
 
 | Skill | Kdy | Spouští |
 |---|---|---|
-| `/workflow:setup` | nastavení nového nebo existujícího repa, převod staré zkopírované verze | ty |
+| `/workflow:setup-workflow` | nastavení nového nebo existujícího repa, převod staré zkopírované verze | ty |
 | `/workflow:design` | nová funkce nebo změna chování | agent sám, nebo ty |
 | `/workflow:implement` | implementace schváleného úkolu, jeden úkol na relaci | agent sám, nebo ty |
 | `/workflow:add-skills` | skills podle stacku nebo pro novou technologii | agent sám, nebo ty |
 | `/workflow:check-architecture` | kontrola, že fakta mezi moduly jsou na správném místě | ty |
-| `/workflow:update` | nové verze pluginu a převod šablon do projektu | ty |
+| `/workflow:update-workflow` | nové verze pluginu a převod šablon do projektu | ty |
 
 Agent `workflow:design-critic` hledá v návrhu konkrétní situace, kde selže, ještě než se napíše první řádek kódu.
 
@@ -111,7 +111,8 @@ projekt/
 ├── CLAUDE.md                ← účel, produkt, principy, rizika, stack, příkazy
 ├── README.md
 ├── .claude/
-│   ├── workflow.json        ← režim, architektura, sync point
+│   ├── workflow.json        ← režim a architektura
+│   ├── workflow-sync-point  ← commit pluginu, se kterým je projekt sladěný
 │   └── settings.json        ← doporučení pluginu pro tým, povolené příkazy
 ├── docs/
 │   ├── REQUIREMENTS.md      ← požadavky a akceptační kritéria
@@ -126,7 +127,7 @@ Pravidla workflow (jak psát dokumentaci, kdy navrhovat, co kam patří) do proj
 
 ## 🧠 Skills podle stacku
 
-`scripts/detect-stack.sh` přečte manifesty projektu a `/workflow:add-skills` podle [katalogu](skills/add-skills/catalog.md) navrhne skills:
+`.claude/scripts/detect-stack.sh` přečte manifesty projektu a `/workflow:add-skills` podle [katalogu](.claude/skills/add-skills/catalog.md) navrhne skills:
 
 | Projekt | Dostane |
 |---|---|
@@ -143,15 +144,15 @@ Skills se instalují do projektu přes [`npx skills`](https://github.com/vercel-
 ## 🔄 Aktualizace
 
 ```text
-/workflow:update
+/workflow:update-workflow
 ```
 
-1. Aktualizuje plugin (`claude plugin marketplace update agentic-workflow`). Nové skills a pravidla platí hned ve všech projektech.
-2. Od `syncPoint` v `.claude/workflow.json` projde nové commity tohoto repa. Commity, které mění jen plugin, shrne. Commity, které mění šablony, s tebou projde po jednom a po schválení převede soubory projektu, včetně existujících záznamů.
+1. Aktualizuje plugin (`claude plugin marketplace update agentic-workflow` a `claude plugin update workflow@agentic-workflow`). Nové skills a pravidla platí hned ve všech projektech.
+2. Od hashe v `.claude/workflow-sync-point` projde nové commity tohoto repa. Commity, které mění jen plugin, shrne. Commity, které mění šablony, s tebou projde po jednom a po schválení převede soubory projektu, včetně existujících záznamů.
 
 ## 🧳 Převod ze staré zkopírované verze
 
-V repu, kde je workflow zkopírované v `.claude/skills/`, spusť `/workflow:setup`. Najde starou verzi, odstraní zkopírované skills, hook a sync point, ponechá obsah specifický pro projekt a `docs/` nechá beze změny.
+V repu, kde je workflow zkopírované v `.claude/skills/`, spusť `/workflow:setup-workflow`. Najde starou verzi, odstraní zkopírované skills, hook a sync point, ponechá obsah specifický pro projekt a `docs/` nechá beze změny.
 
 ## 💡 Nápady na další rozvoj
 
@@ -168,4 +169,4 @@ Pravidla pro úpravy pluginu jsou v [`CLAUDE.md`](CLAUDE.md). Před pushnutím o
 
 ## 📄 Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE.txt)

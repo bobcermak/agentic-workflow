@@ -9,5 +9,8 @@
   "homepage": "https://github.com/bobcermak/agentic-workflow",
   "repository": "https://github.com/bobcermak/agentic-workflow",
   "license": "MIT",
-  "keywords": ["workflow", "spec-driven", "design", "implementation", "architecture", "monorepo", "multi-repo", "skills"]
+  "keywords": ["workflow", "spec-driven", "design", "implementation", "architecture", "monorepo", "multi-repo", "skills"],
+  "skills": "./.claude/skills/",
+  "agents": ["./.claude/agents/design-critic.md"],
+  "hooks": "./.claude/hooks/hooks.json"
 }
