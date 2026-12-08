@@ -69,6 +69,8 @@ echo "## Stav"
 # Unfinished setup: templates keep this marker until /workflow:setup fills them.
 if grep -qs "workflow:setup-pending" "$root/CLAUDE.md"; then
   echo "- CLAUDE.md je zatím šablona. Než začneš s jinou prací, upozorni uživatele, ať spustí /workflow:setup."
+elif [ "$mode" = "single" ]; then
+  echo "- Workflow je nastavené, nic k hlášení."
 fi
 
 if [ "$mode" = "monorepo" ]; then
