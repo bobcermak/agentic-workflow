@@ -18,6 +18,7 @@ files=$(find . -maxdepth 4 \( -name node_modules -o -name .git -o -name dist -o 
   -o -name 'wrangler.toml' -o -name 'wrangler.json*' -o -name vercel.json -o -name 'next.config.*' \
   -o -name Dockerfile -o -name 'docker-compose*.yml' -o -name 'compose*.yml' -o -name config.toml \
   -o -name schema.prisma -o -name 'playwright.config.*' -o -name pubspec.yaml -o -name index.html \
+  -o -name project.pbxproj \
   \) -print 2>/dev/null)
 
 has_file() { echo "$files" | grep -Eq "$1"; }
@@ -77,6 +78,7 @@ has_file '/(pom\.xml|build\.gradle[^/]*)$' && add java
 has_file '/composer\.json$' && add php
 has_file '/Gemfile$' && add ruby
 has_file '/pubspec\.yaml$' && add flutter role:mobile
+has_file '\.xcodeproj/project\.pbxproj$' && add swift role:mobile
 has_file '/wrangler\.(toml|json[c]?)$' && add cloudflare
 has_file '/vercel\.json$' && add vercel
 has_file '/next\.config\.' && add next react role:frontend

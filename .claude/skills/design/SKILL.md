@@ -1,7 +1,8 @@
 ---
 name: design
-description: Navrhne změnu chování projektu, malou i větší funkci, v krocích: rozsah, požadavky, návrh ve specech, kritika, schválení uživatelem a úkol k implementaci. Kód nemění. Použij sám, když uživatel chce novou funkci, změnu chování popsaného ve specu nebo změnu rozhraní ("chci přidat", "udělej, aby", "změň chování"), v projektu s .claude/workflow.json.
+description: Navrhne změnu chování projektu, malou i větší funkci, v krocích: rozsah, požadavky, návrh ve specech, kritika, schválení uživatelem a úkol k implementaci. Kód nemění. Pro novou funkci, změnu chování popsaného ve specu nebo změnu rozhraní v projektu s .claude/workflow.json. Spouští ho jen uživatel.
 argument-hint: <téma>
+disable-model-invocation: true
 ---
 
 Navrhuješ: $ARGUMENTS
@@ -33,7 +34,7 @@ Navrhni požadavky a jejich akceptační kritéria podle pravidel v `docs/REQUIR
 Projdi sekci `Rizika` v `CLAUDE.md`. Každé relevantní riziko pokryj kritériem. Riziko, které se funkce netýká, si poznamenej s důvodem. Obojí se v kroku 8 zapíše do pole `Rizika` nadřazeného úkolu.
 
 ## 4. Návrh po částech
-Projdi s uživatelem postupně části projektu a jejich odpovědnosti, tok a pořadí kroků, data, stavy, chyby a výpadky a konfiguraci. Když `Principy` v `CLAUDE.md` něco vyžadují (například provoz bez internetu), projdi i to. Části, kterých se změna netýká, vynech. Ke každé části se ptej na to, co z dokumentace a kódu neplyne. Nepiš celý návrh najednou.
+Projdi s uživatelem postupně části projektu a jejich odpovědnosti, tok a pořadí kroků, data, stavy, chyby a výpadky a konfiguraci. Když `Principy` v `CLAUDE.md` něco vyžadují (například provoz bez internetu), projdi i to. Části, kterých se změna netýká, vynech. U změny UI projdi i stavy ovládacích prvků (načítání, úspěch, chyba, důvod zablokování, vrácení akce) a vyber vzory podle `patterns.md` skillu `workflow:interactions`. Ke každé části se ptej na to, co z dokumentace a kódu neplyne. Nepiš celý návrh najednou.
 
 - Když se volí mezi řešeními, ukaž varianty s kompromisy a doporuč jednu. Vybranou zapiš do `docs/DECISIONS.md` jako návrh i se zamítnutými variantami a důvody. Zapisuj jen rozhodnutí, u kterých se dá později ptát, proč ne jinak.
 - V režimech monorepo a víc rep projdi každý fakt testem z pravidel workflow (sekce `Architektura systému`). Změnu rozhraní s jiným modulem zapiš na stránku modulu v architektuře systému ve stavu `návrh` a u funkce ji v kroku 8 uveď v poli `Rozhraní` nadřazeného úkolu.
@@ -64,4 +65,4 @@ Zapisuj v tomto pořadí:
 6. když je nastavený Notion, spusť skill `workflow:sync-notion` pro nové úkoly.
 
 ## 9. Závěr
-Uveď změněné soubory, úkol a co zůstalo otevřené. Nabídni, že implementaci rovnou spustíš skillem `workflow:implement` (ideálně v nové relaci).
+Uveď změněné soubory, úkol a co zůstalo otevřené. Implementaci sám nespouštěj. Doporuč uživateli commit návrhu a pak nový chat, ve kterém napíše `/implement T-xxx` s ID prvního úkolu nebo podúkolu. Nový chat začne s čistým kontextem a implementace vychází jen z toho, co je zapsané v `docs/`.

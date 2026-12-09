@@ -64,6 +64,11 @@ if [ -f "$plugin_root/.claude/rules/$mode.md" ]; then
   echo
   render "$plugin_root/.claude/rules/$mode.md"; echo
 fi
+# Projects with a UI also get the frontend interaction rules.
+if bash "$plugin_root/.claude/scripts/detect-stack.sh" "$root" 2>/dev/null | grep -Eq '^role:(frontend|mobile|desktop)$'; then
+  echo
+  render "$plugin_root/.claude/rules/frontend.md"; echo
+fi
 echo
 echo "## Stav"
 

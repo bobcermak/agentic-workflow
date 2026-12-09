@@ -104,7 +104,7 @@ Spusť skill `workflow:add-skills`.
 
 ## 6. Závěr
 Uveď změněné soubory (u multirepo zvlášť v repu architektury), co zůstalo otevřené a jak dál:
-- změny chování navrhuje `workflow:design` (stačí říct, co chceš přidat), implementuje `workflow:implement`,
+- změny chování navrhuješ příkazem `/design <téma>`, schválený úkol implementuješ v novém chatu příkazem `/implement T-xxx`,
 - `/update-workflow` přenese nové verze šablon do projektu,
 - `/readme` vytvoří profesionální README s mockupy,
 - `/sync-notion` dorovná úkoly v Notionu (běží i samo po každé změně úkolů),

@@ -33,7 +33,7 @@ Pak restartuj Claude Code.
 /setup-workflow název-projektu
 ```
 
-**3. Práce.** Napiš, co chceš („chci přidat export do CSV“), a pak „pokračuj“. Agent sám navrhne, naimplementuje a zapíše úkoly do sprintu i do Notionu.
+**3. Práce.** Napiš `/design chci přidat export do CSV`. Agent s tebou projde návrh a zapíše úkoly do sprintu i do Notionu. Pak otevři nový chat a napiš `/implement T-xxx`.
 
 > [!TIP]
 > Aktualizace workflow v projektu: `/update-workflow`. Z terminálu jde plugin nainstalovat i takhle: `claude plugin marketplace add bobcermak/agentic-workflow && claude plugin install workflow@agentic-workflow`.
@@ -46,7 +46,7 @@ Pak restartuj Claude Code.
 |---|---|
 | 🔌 **Plugin, ne kopie** | Skills, agenti, hook a pravidla žijí v pluginu. Do projektu se zapíše jen jeho dokumentace a malý config. |
 | 🧱 **Tři režimy** | Jeden projekt, monorepo s víc moduly, nebo víc rep se samostatným repem architektury. |
-| 🤖 **Skills se spouští samy** | Řekneš „chci přidat export do CSV“ a agent sám rozjede návrh. Řekneš „pokračuj“ a implementuje další úkol. Před každým zápisem čeká na tvoje schválení. |
+| 🤖 **Návrh a implementace pod kontrolou** | `/design` a `/implement` spouštíš jen ty. Po návrhu agent doporučí nový chat, takže implementace začne s čistým kontextem jen z `docs/`. Před každým zápisem čeká na tvoje schválení. |
 | 🧠 **Skills podle stacku** | Setup pozná, jestli děláš frontend, backend, mobil nebo databázi, a nabídne oficiální skills výrobců. Backendový projekt nedostane frontendové skills. |
 | 🛡️ **Bezpečné skills** | Jen oficiální repozitáře výrobců, instalace jen po souhlasu a po ní kontrola každého souboru na prompt injection. |
 | 🖼️ **README jako z produktové stránky** | `/readme` vytvoří banner, badge, screenshoty aplikace v rámu prohlížeče a telefonu a diagram architektury. |
@@ -73,7 +73,7 @@ flowchart LR
     C --> OK{✅ schváleno?}
     OK -- ne --> S
     OK -- ano --> T[🗂️ úkol T-xxx<br/>ve sprintu + Notion]
-    T --> I[/implement]
+    T --> NC([🆕 nový chat]) --> I[/implement]
     I --> TE[🧪 test, který selže]
     TE --> K[⚙️ kód]
     K --> CR[🔎 code review]
@@ -84,11 +84,12 @@ flowchart LR
 | Skill | Kdy | Spouští |
 |---|---|---|
 | `/setup-workflow` | nastavení nového nebo existujícího repa, převod staré zkopírované verze | ty |
-| `/design` | nová funkce nebo změna chování | agent sám, nebo ty |
-| `/implement` | implementace schváleného úkolu, jeden úkol na relaci | agent sám, nebo ty |
+| `/design` | nová funkce nebo změna chování | jen ty |
+| `/implement` | implementace schváleného úkolu, jeden úkol v novém chatu | jen ty |
 | `/readme` | profesionální README s bannerem, badge, mockupy zařízení a diagramem | agent sám, nebo ty |
 | `/sync-notion` | zrcadlení úkolů a sprintů do Notionu, připojení Notionu | agent sám, nebo ty |
 | `/add-skills` | skills podle stacku nebo pro novou technologii | agent sám, nebo ty |
+| `/interactions` | tlačítka, která odpovídají na každý dotyk: 14 vzorů (spinner a fajfka, podržet pro potvrzení, Zpět, haptika…) jako komponenty | agent sám, nebo ty |
 | `/explain` | vysvětlení čehokoli krok po kroku, s obrázkem v chatu | agent sám, nebo ty |
 | `/port-workflow` | převod celého workflow pro jiného agenta než Claude Code | jen ty |
 | `/check-architecture` | kontrola, že fakta mezi moduly jsou na správném místě | ty |

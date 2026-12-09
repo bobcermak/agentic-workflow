@@ -17,9 +17,9 @@ Fakt, který už je v jiném specu, neopakuj a odkaž na jeho sekci (`<spec>.md#
 Dokumentace popisuje, jak projekt funguje teď. Co ještě není v kódu, je označené jako `návrh`. Návrh neber jako popis aktuálního chování. Když měníš chování, uprav ve stejné změně i dotčené specy a přepiš své návrhy na platný text. Zastaralý text smaž, historie je v gitu.
 
 ## Návrh a implementace
-- Uživatel chce novou funkci nebo změnu chování popsaného ve specu či rozhraní: spusť sám skill `workflow:design`. Bez schváleného návrhu takovou změnu neimplementuj.
-- Uživatel chce implementovat schválený úkol (`T-xxx`, „pokračuj“, „další úkol“): spusť sám skill `workflow:implement`.
-- Před spuštěním skillu řekni jednou větou, který skill spouštíš a proč. Skills před každým zápisem čekají na výslovné schválení.
+Skills `/design` a `/implement` spouští jen uživatel. Ty je nespouštíš ani nenahrazuješ vlastním postupem.
+- Uživatel chce novou funkci nebo změnu chování popsaného ve specu či rozhraní: řekni mu, ať napíše `/design <téma>`. Bez schváleného návrhu takovou změnu neimplementuj.
+- Uživatel chce implementovat schválený úkol (`T-xxx`, „pokračuj“, „další úkol“): doporuč mu nový chat a v něm `/implement T-xxx` (u úkolu z aktuálního sprintu, jehož závislosti jsou hotové).
 - Oprava, která vrací chování podle specu, a refaktoring jdou bez nich. Opravu chyby začni testem, který chybu zopakuje a selže.
 
 ## Styl kódu
