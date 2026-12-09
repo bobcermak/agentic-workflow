@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Agentic workflow: spec-driven workflow pro Claude Code">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Agentic workflow: spec-driven workflow for Claude Code">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#FBF8F3"/>
@@ -12,19 +12,19 @@
   <rect width="1280" height="320" rx="24" fill="url(#grid)"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="80" y="140" font-size="64" font-weight="700" fill="#1F1B18">Agentic workflow</text>
-    <text x="82" y="190" font-size="26" fill="#5B5049">Spec-driven workflow pro Claude Code</text>
-    <text x="82" y="228" font-size="20" fill="#8A7D74">požadavky · návrh s kritikou · implementace po úkolech</text>
+    <text x="82" y="190" font-size="26" fill="#5B5049">Spec-driven workflow for Claude Code</text>
+    <text x="82" y="228" font-size="20" fill="#8A7D74">requirements · design with critique · task-by-task implementation</text>
   </g>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">
     <path d="M934 104H974M1094 104H1134M1184 128V204H1104M1034 224V244" stroke="#D97757" stroke-width="2" stroke-opacity="0.6"/>
     <rect x="834" y="80" width="100" height="48" rx="12" fill="#FFFFFF" stroke="#E3D3C6"/>
-    <text x="884" y="110" fill="#1F1B18">nápad</text>
+    <text x="884" y="110" fill="#1F1B18">idea</text>
     <rect x="974" y="80" width="120" height="48" rx="12" fill="#D97757"/>
     <text x="1034" y="110" fill="#FFFFFF">/design</text>
     <rect x="1134" y="80" width="100" height="48" rx="12" fill="#FFFFFF" stroke="#E3D3C6"/>
-    <text x="1184" y="110" fill="#1F1B18">úkol</text>
+    <text x="1184" y="110" fill="#1F1B18">task</text>
     <rect x="964" y="184" width="140" height="40" rx="12" fill="#FFFFFF" stroke="#E3D3C6"/>
-    <text x="1034" y="210" fill="#1F1B18">nový chat</text>
+    <text x="1034" y="210" fill="#1F1B18">new chat</text>
     <rect x="974" y="244" width="120" height="48" rx="12" fill="#1F1B18"/>
     <text x="1034" y="274" fill="#FFFFFF">/implement</text>
   </g>

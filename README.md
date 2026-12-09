@@ -1,6 +1,9 @@
 <div align="center">
 
-# 🧭 Agentic workflow
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/banner-dark.svg">
+  <img src=".github/readme/banner-light.svg" width="900" alt="Agentic workflow: spec-driven workflow for Claude Code">
+</picture>
 
 **A spec-driven workflow for Claude Code that you install once and use in any repo.**
 
