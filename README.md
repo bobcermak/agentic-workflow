@@ -71,20 +71,32 @@ Setup asks for the mode, creates `docs/`, `.claude/workflow.json` and `.claude/w
 ## 🔁 How you work with it
 
 ```mermaid
-flowchart LR
-    A([💬 "I want to add X"]) --> D[/design]
-    D --> R[📋 requirements<br/>and criteria]
-    R --> S[📐 design<br/>in specs]
-    S --> C{🔍 design-critic}
-    C --> OK{✅ approved?}
-    OK -- no --> S
-    OK -- yes --> T[🗂️ task T-xxx<br/>in sprint + Notion]
-    T --> NC([🆕 new chat]) --> I[/implement]
-    I --> TE[🧪 a failing test]
-    TE --> K[⚙️ code]
-    K --> CR[🔎 code review]
-    CR --> DOC[📝 draft → final text]
-    DOC --> CM([💾 a human commits])
+flowchart TB
+    A(["💬 I want to add X"])
+
+    subgraph DESIGN["① /design, run by you"]
+        direction LR
+        R["📋 requirements<br/>and criteria"] --> S["📐 design<br/>in specs"]
+        S --> C["🔍 design-critic<br/>looks for failures"]
+        C --> OK{"✅ approved?"}
+        OK -- no --> S
+    end
+
+    T["🗂️ task T-xxx<br/>in a sprint + Notion"]
+
+    subgraph IMPL["② /implement in a new chat, run by you"]
+        direction LR
+        TE["🧪 a failing test"] --> K["⚙️ code"]
+        K --> CR["🔎 code review"]
+        CR --> DOC["📝 specs: draft<br/>becomes final text"]
+    end
+
+    CM(["💾 a human commits"])
+
+    A --> R
+    OK -- yes --> T
+    T --> TE
+    DOC --> CM
 ```
 
 | Skill | When | Run by |
