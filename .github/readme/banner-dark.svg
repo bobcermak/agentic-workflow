@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Agentic workflow: spec-driven workflow pro Claude Code">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1C1916"/>
+      <stop offset="1" stop-color="#2B211B"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#D97757" stroke-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="24" fill="url(#grid)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="80" y="140" font-size="64" font-weight="700" fill="#F6EFE8">Agentic workflow</text>
+    <text x="82" y="190" font-size="26" fill="#CDBFB4">Spec-driven workflow pro Claude Code</text>
+    <text x="82" y="228" font-size="20" fill="#9C8E84">požadavky · návrh s kritikou · implementace po úkolech</text>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">
+    <path d="M934 104H974M1094 104H1134M1184 128V204H1104M1034 224V244" stroke="#D97757" stroke-width="2" stroke-opacity="0.7"/>
+    <rect x="834" y="80" width="100" height="48" rx="12" fill="#2E2621" stroke="#4A3D35"/>
+    <text x="884" y="110" fill="#F6EFE8">nápad</text>
+    <rect x="974" y="80" width="120" height="48" rx="12" fill="#D97757"/>
+    <text x="1034" y="110" fill="#FFFFFF">/design</text>
+    <rect x="1134" y="80" width="100" height="48" rx="12" fill="#2E2621" stroke="#4A3D35"/>
+    <text x="1184" y="110" fill="#F6EFE8">úkol</text>
+    <rect x="964" y="184" width="140" height="40" rx="12" fill="#2E2621" stroke="#4A3D35"/>
+    <text x="1034" y="210" fill="#F6EFE8">nový chat</text>
+    <rect x="974" y="244" width="120" height="48" rx="12" fill="#F6EFE8"/>
+    <text x="1034" y="274" fill="#1F1B18">/implement</text>
+  </g>
+</svg>
