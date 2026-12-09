@@ -4,7 +4,7 @@
 plugin_root="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
 installed="$HOME/.claude/plugins/installed_plugins.json"
 
-if git -C "$plugin_root" rev-parse --is-inside-work-tree >/dev/null 2>&1 && [ -f "$plugin_root/.claude-plugin/plugin.json" ]; then
+if [ -f "$plugin_root/.claude-plugin/plugin.json" ] && prefix=$(git -C "$plugin_root" rev-parse --show-prefix 2>/dev/null) && [ -z "$prefix" ]; then
   git -C "$plugin_root" rev-parse HEAD
   exit 0
 fi
