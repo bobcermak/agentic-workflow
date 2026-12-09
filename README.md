@@ -261,10 +261,6 @@ The rules for changing the plugin are in [`CLAUDE.md`](CLAUDE.md). Before pushin
 ---
 
 <div align="center">
-  <a href="https://github.com/bobcermak">
-    <img src="https://github.com/bobcermak.png?size=160" width="80" height="80" alt="bobcermak" style="border-radius:50%" />
-  </a>
-  <br />
   <sub>Made with ❤️ and Claude Code by</sub>
   <br />
   <a href="https://github.com/bobcermak"><b>bobcermak</b></a>
