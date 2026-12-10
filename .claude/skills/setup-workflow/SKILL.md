@@ -40,7 +40,7 @@ Navrhni, co se vytvoří, a po schválení to vytvoř. Existující soubory nep�
   ```json
   {
     "mode": "single | monorepo | multirepo",
-    "name": "<název projektu nebo modulu>",
+    "name": "<název projektu nebo modulu: argument skillu, jinak název složky kořene repa>",
     "workflowRepo": "<repo workflow, ze kterého /update-workflow bere nové verze, výchozí bobcermak/agentic-workflow>",
     "docsLanguage": "<jazyk>",
     "systemDocs": "<jen monorepo, výchozí docs/system>",

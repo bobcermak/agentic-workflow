@@ -36,8 +36,10 @@ Then restart Claude Code.
 **2. Install the workflow into the project** (once per repo). Open Claude Code in any git repo without the workflow: the agent offers to install it by itself, just say yes. If you said no before, you can still paste:
 
 ```text
-/install-workflow project-name
+/install-workflow
 ```
+
+Optionally add the project name (`/install-workflow my-app`). Without it, the name of the repo folder is used.
 
 Installation copies the workflow into the project's `.claude/` and continues straight into setup. From then on everything lives in the project: `/setup-workflow`, `/update-workflow`, `/design`, `/implement` and the rest. A teammate who clones the repo has it all without installing anything. If you decline the offer, the agent won't ask in that repo again.
 
@@ -64,7 +66,7 @@ Installation copies the workflow into the project's `.claude/` and continues str
 | 🏃 **Sprints and Notion** | Task IDs go up without gaps and are split into sprints. Every change is mirrored to a Notion database automatically. |
 | 🧑‍🏫 **Explains anything** | `/explain` explains code, a spec, a decision or a bug in plain language, step by step, with a drawing right in the chat. |
 | 🔀 **Port to another agent** | `/port-workflow` converts the whole workflow for Codex, Cursor, Gemini CLI, Copilot or Windsurf. Carefully, see below. |
-| 🔄 **Updates per project** | `/update-workflow` brings the new version into one project, keeps the project's own edits and applies template changes commit by commit. |
+| 🔄 **Updates per project** | `/update-workflow` brings the new version into one project, keeps the project's own edits and applies template changes. One plan, one approval. |
 
 ## 🚀 What setup does
 
@@ -244,8 +246,8 @@ How it's safeguarded:
 Run it in the project you want to update. It changes only that project, so each project moves to a new version when you decide.
 
 1. From the hash in `.claude/workflow-sync-point` it goes through this repo's new commits on GitHub.
-2. It updates the copied skills, agent, rules, scripts and templates. Files the project edited are not overwritten: it shows both changes and proposes a merge.
-3. Commits that change templates are reviewed with you one by one and, once approved, applied to the project's files, including existing records.
+2. It prepares everything up front: updated skills, agent, rules, scripts and templates, merges that keep the project's own edits, and the changes to the project's files (including existing records) for commits that change templates.
+3. It shows one plan and asks once. You can drop or change anything in your answer. After that it does everything by itself and reports what changed.
 
 ## 🧳 Migrating
 
