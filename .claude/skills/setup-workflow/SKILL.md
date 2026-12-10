@@ -29,7 +29,10 @@ Podle režimu zjisti:
 
 Dále zjisti jazyk dokumentace a kódu (výchozí: dokumentace česky, kód anglicky), délku sprintu (výchozí 14 dní), začátek a cíl prvního sprintu.
 
-**Notion.** Zjisti, jestli jsou dostupné nástroje Notion MCP. Když ne, zkus server znovu připojit a jinak nabídni připojení podle skillu `workflow:sync-notion` (krok 2). Když je Notion dostupný, zeptej se, jestli do něj zrcadlit úkoly, a domluv databázi podle stejného kroku (nová na vybrané stránce, nebo existující; u monorepa a víc rep doporuč jednu společnou s vlastností `Modul`). Když se Notion připojit nepodaří, pokračuj bez něj a řekni, že ho jde doplnit později skillem `/sync-notion`.
+**Notion.** Nejdřív se zeptej, jestli chce uživatel zrcadlit úkoly do Notionu. Když ne, Notion úplně přeskoč: nepřipojuj ho, nic v něm nezakládej, klíč `notionTasksDatabase` do configu nedávej a řekni, že ho jde doplnit později skillem `/sync-notion`. Když ano:
+- Zjisti, jestli jsou dostupné nástroje Notion MCP. Když ne, zkus server znovu připojit a jinak nabídni připojení podle skillu `workflow:sync-notion` (krok 2).
+- Zeptej se, jestli má databázi úkolů vytvořit, nebo použít existující. U monorepa a víc rep doporuč jednu společnou s vlastností `Modul`. Novou databázi zakládej jen po výslovném souhlasu a na stránce, kterou uživatel vybere.
+- Když se Notion připojit nepodaří, pokračuj bez něj a řekni, že ho jde doplnit později skillem `/sync-notion`.
 
 ## 3. Kostra
 Navrhni, co se vytvoří, a po schválení to vytvoř. Existující soubory nepřepisuj, jen doplň, co chybí.
@@ -50,7 +53,7 @@ Navrhni, co se vytvoří, a po schválení to vytvoř. Existující soubory nep�
   Nepotřebné klíče vynech.
 - `.claude/workflow-sync-point`: jen hash commitu pluginu, ze kterého jsou zapisované šablony, bez konce řádku. Zjisti ho přes `bash "${CLAUDE_PLUGIN_ROOT}/.claude/scripts/plugin-version.sh"`. Když skript nic nevypíše, soubor nezakládej a řekni, že ho doplní `/update-workflow`. V monorepu je jen v kořeni.
 - `docs/TASKS.md` ze šablony doplň o první sprint: číslo 1, domluvené období a cíl.
-- Když je domluvený Notion, založ nebo zkontroluj databázi a po zápisu `docs/TASKS.md` spusť `workflow:sync-notion`.
+- Jen když uživatel Notion chce: vytvoř databázi (jen když s vytvořením souhlasil), nebo zkontroluj existující, a po zápisu `docs/TASKS.md` spusť `workflow:sync-notion`. Bez Notionu tento bod vynech.
 - Single: `templates/project/` do kořene repa (`CLAUDE.md`, `README.md`, `docs/`).
 - Monorepo: `templates/project/` do složky každého modulu, `templates/system/` do složky architektury a kořenový `CLAUDE.md` jen se sekcemi `Produkt`, `Principy`, `Názvosloví`, `Jazyk` a seznamem modulů. `.claude/workflow.json` je jen v kořeni.
 - Multirepo: `templates/project/` do kořene repa. Když se zakládá repo architektury, `templates/system/` do jeho klonu.
