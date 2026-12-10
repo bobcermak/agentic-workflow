@@ -9,7 +9,7 @@
     {
       "name": "workflow",
       "source": "./",
-      "description": "Setup, návrh, implementace a synchronizace architektury pro libovolný projekt. Skills podle stacku projektu.",
+      "description": "Nakopíruje workflow do projektu: setup, návrh, implementace, architektura mezi moduly a skills podle stacku. Každý projekt se aktualizuje zvlášť.",
       "category": "development",
       "keywords": ["workflow", "specs", "design", "implementation", "architecture", "monorepo", "skills"]
     }

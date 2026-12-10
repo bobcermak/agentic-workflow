@@ -21,7 +21,7 @@ For a single project, a monorepo or a system made of many repos. Without copying
 
 ## ⚡ Installation and setup
 
-**1. Get the plugin** (once per machine). Paste these two commands into Claude Code one at a time, each as a separate message:
+**1. Get the installer plugin** (once per machine). Paste these two commands into Claude Code one at a time, each as a separate message:
 
 ```text
 /plugin marketplace add bobcermak/agentic-workflow
@@ -33,19 +33,21 @@ For a single project, a monorepo or a system made of many repos. Without copying
 
 Then restart Claude Code.
 
-**2. Set up the project** (once per repo). Open Claude Code in the project folder and paste:
+**2. Install the workflow into the project** (once per repo). Open Claude Code in any git repo without the workflow: the agent offers to install it by itself, just say yes. If you said no before, you can still paste:
 
 ```text
-/setup-workflow project-name
+/install-workflow project-name
 ```
+
+Installation copies the workflow into the project's `.claude/` and continues straight into setup. From then on everything lives in the project: `/setup-workflow`, `/update-workflow`, `/design`, `/implement` and the rest. A teammate who clones the repo has it all without installing anything. If you decline the offer, the agent won't ask in that repo again.
 
 **3. Work.** Type `/design I want to add a CSV export`. The agent walks you through the design and writes the tasks into the sprint and into Notion. Then open a new chat and type `/implement T-xxx`.
 
 > [!TIP]
-> Updating the workflow in a project: `/update-workflow`. You can also install the plugin from the terminal: `claude plugin marketplace add bobcermak/agentic-workflow && claude plugin install workflow@agentic-workflow`.
+> Updating the workflow in a project: `/update-workflow`, run in that project. Other projects stay on their version. You can also install the plugin from the terminal: `claude plugin marketplace add bobcermak/agentic-workflow && claude plugin install workflow@agentic-workflow`.
 
 > [!NOTE]
-> The skills, rules and templates of the plugin are written in Czech.
+> The skills, rules and templates of the workflow are written in Czech.
 
 ---
 
@@ -53,7 +55,7 @@ Then restart Claude Code.
 
 | | |
 |---|---|
-| 🔌 **A plugin, not a copy** | Skills, agents, the hook and rules live in the plugin. Only the project's documentation and a small config are written into the project. |
+| 📦 **Everything in the project** | Skills, the agent, rules, templates and the hook are copied into the project's `.claude/` and versioned in its git. The plugin on your machine is only the installer. |
 | 🧱 **Three modes** | A single project, a monorepo with several modules, or several repos with a separate architecture repo. |
 | 🤖 **Design and implementation under control** | Only you run `/design` and `/implement`. After the design the agent recommends a new chat, so implementation starts with a clean context built only from `docs/`. It waits for your approval before every write. |
 | 🧠 **Skills by stack** | Setup detects whether you do frontend, backend, mobile or databases and offers official vendor skills. A backend project doesn't get frontend skills. |
@@ -62,14 +64,11 @@ Then restart Claude Code.
 | 🏃 **Sprints and Notion** | Task IDs go up without gaps and are split into sprints. Every change is mirrored to a Notion database automatically. |
 | 🧑‍🏫 **Explains anything** | `/explain` explains code, a spec, a decision or a bug in plain language, step by step, with a drawing right in the chat. |
 | 🔀 **Port to another agent** | `/port-workflow` converts the whole workflow for Codex, Cursor, Gemini CLI, Copilot or Windsurf. Carefully, see below. |
-| 🔄 **Updates with a sync point** | The plugin updates with one command, `/update-workflow` applies template changes commit by commit. |
+| 🔄 **Updates per project** | `/update-workflow` brings the new version into one project, keeps the project's own edits and applies template changes commit by commit. |
 
 ## 🚀 What setup does
 
-Setup asks for the mode, creates `docs/`, `.claude/workflow.json` and `.claude/workflow-sync-point`, agrees on sprint length and a Notion task database (if the Notion MCP is not connected, it helps you connect it), fills in `CLAUDE.md`, requirements and the architecture with specs step by step with you, and offers skills for your stack. With existing code it first goes through what is in the repo and only verifies.
-
-> [!TIP]
-> Setup can write a plugin recommendation into the project's `.claude/settings.json`. A teammate who clones the repo then gets the plugin offered automatically.
+Setup asks for the mode, creates `docs/`, `.claude/workflow.json` and `.claude/workflow-sync-point`, asks whether to mirror tasks to Notion (and only then connects it and creates or picks a database), fills in `CLAUDE.md`, requirements and the architecture with specs step by step with you, and offers skills for your stack. With existing code it first goes through what is in the repo and only verifies.
 
 ## 🔁 How you work with it
 
@@ -104,7 +103,8 @@ flowchart TB
 
 | Skill | When | Run by |
 |---|---|---|
-| `/setup-workflow` | setting up a new or existing repo, migrating an old copied version | you |
+| `/install-workflow` | copying the workflow into a project, migrating an old version (from the plugin; the agent offers it by itself in a repo without the workflow) | the agent after your yes, or you |
+| `/setup-workflow` | setting up the project, filling in what is missing, migrating an old version | you |
 | `/design` | a new feature or a change in behavior | only you |
 | `/implement` | implementing an approved task, one task per new chat | only you |
 | `/readme` | a professional README with a banner, badges, device mockups and a diagram | the agent or you |
@@ -112,11 +112,12 @@ flowchart TB
 | `/add-skills` | skills for your stack or for a new technology | the agent or you |
 | `/interactions` | buttons that respond to every tap: 14 patterns (spinner and checkmark, hold to confirm, Undo, haptics...) as components | the agent or you |
 | `/explain` | step-by-step explanation of anything, with a picture in the chat | the agent or you |
-| `/port-workflow` | converting the whole workflow for an agent other than Claude Code | only you |
+| `/port-workflow` | converting the whole workflow for an agent other than Claude Code (from the plugin) | only you |
 | `/check-architecture` | checking that facts between modules are in the right place | you |
-| `/update-workflow` | new plugin versions and applying templates to the project | you |
+| `/update-workflow` | bringing a new workflow version into this project only (also in the plugin, for a project with an old or broken copy) | you |
+| `/create-skill` | turning a procedure the project repeats into its own skill; the agent offers it by itself and writes it after your approval | the agent or you |
 
-The `workflow:design-critic` agent looks for concrete situations where the design fails, before the first line of code is written.
+The `design-critic` agent looks for concrete situations where the design fails, before the first line of code is written.
 
 ## 🧱 Three modes
 
@@ -154,9 +155,12 @@ project/
 ├── CLAUDE.md                ← purpose, product, principles, risks, stack, commands
 ├── README.md
 ├── .claude/
+│   ├── skills/              ← workflow skills (/design, /implement, /update-workflow...) and vendor skills
+│   ├── agents/              ← design-critic
+│   ├── workflow/            ← rules, templates and scripts of the workflow
 │   ├── workflow.json        ← mode and architecture
-│   ├── workflow-sync-point  ← plugin commit the project is in sync with
-│   └── settings.json        ← plugin recommendation for the team, allowed commands
+│   ├── workflow-sync-point  ← workflow commit the project is in sync with
+│   └── settings.json        ← the session hook, allowed commands
 ├── docs/
 │   ├── REQUIREMENTS.md      ← requirements and acceptance criteria
 │   ├── ARCHITECTURE.md      ← overview and list of specs
@@ -166,11 +170,11 @@ project/
 └── skills-lock.json         ← project skills (npx skills install)
 ```
 
-You don't copy the workflow rules (how to write docs, when to design, what goes where) into the project. At the start of every session the plugin's hook adds them to the context based on the project's mode.
+The workflow rules (how to write docs, when to design, what goes where) are in `.claude/workflow/rules/`. At the start of every session the project's hook adds the ones for the project's mode to the context.
 
 ## 🧠 Skills by stack
 
-`.claude/scripts/detect-stack.sh` reads the project's manifests and `/add-skills` suggests skills based on the [catalog](.claude/skills/add-skills/catalog.md):
+`.claude/workflow/scripts/detect-stack.sh` reads the project's manifests and `/add-skills` suggests skills based on the [catalog](.claude/skills/add-skills/catalog.md):
 
 | Project | Gets |
 |---|---|
@@ -215,7 +219,7 @@ Converts the rules, skills, the `design-critic` agent, templates and scripts int
 
 > [!WARNING]
 > **This skill is more dangerous than the others**, so only the user runs it and it asks for an explicit "yes" before it starts.
-> - Another agent doesn't have the plugin's hook, so it gets the rules only from its own instruction files.
+> - Another agent doesn't have the workflow's hook, so it gets the rules only from its own instruction files.
 > - It may not be able to wait for approval or run a subagent. The workflow's safeguards (design before code, approval before writing, no commits) are held only by the instruction text.
 > - In an automatic mode without confirmations ("full auto", "YOLO") they don't help at all. Use a mode with confirmations and a sandbox.
 > - The conversion writes dozens of files and a mistake only shows up in another tool.
@@ -237,12 +241,16 @@ How it's safeguarded:
 /update-workflow
 ```
 
-1. Updates the plugin (`claude plugin marketplace update agentic-workflow` and `claude plugin update workflow@agentic-workflow`). New skills and rules apply in all projects right away.
-2. From the hash in `.claude/workflow-sync-point` it goes through this repo's new commits. Commits that change only the plugin are summarized. Commits that change templates are reviewed with you one by one and, once approved, applied to the project's files, including existing records.
+Run it in the project you want to update. It changes only that project, so each project moves to a new version when you decide.
 
-## 🧳 Migrating from an old copied version
+1. From the hash in `.claude/workflow-sync-point` it goes through this repo's new commits on GitHub.
+2. It updates the copied skills, agent, rules, scripts and templates. Files the project edited are not overwritten: it shows both changes and proposes a merge.
+3. Commits that change templates are reviewed with you one by one and, once approved, applied to the project's files, including existing records.
 
-In a repo where the workflow is copied into `.claude/skills/`, run `/setup-workflow`. It finds the old version, removes the copied skills, hook and sync point, keeps the project-specific content and leaves `docs/` untouched.
+## 🧳 Migrating
+
+- **A project that used the workflow as a plugin**: update the plugin and run `/install-workflow` in the project. It copies the workflow in, keeps the sync point, and `/update-workflow` then applies the template changes.
+- **An old copied version** (with `architecture-status.sh`): run `/install-workflow`. It replaces the old skills, and setup removes the old hook, keeps the project-specific content and leaves `docs/` untouched.
 
 ## 💡 Ideas for future development
 
@@ -255,7 +263,7 @@ In a repo where the workflow is copied into `.claude/skills/`, run `/setup-workf
 
 ## 🤝 Contributing
 
-The rules for changing the plugin are in [`CLAUDE.md`](CLAUDE.md). Before pushing, validate the plugin with `claude plugin validate .`.
+The rules for changing the workflow are in [`CLAUDE.md`](CLAUDE.md). Before pushing, validate the plugin with `claude plugin validate .`.
 
 ## 📄 License
 

@@ -17,11 +17,6 @@
 
 ## Práce s Claude Code
 
-Projekt používá plugin [agentic-workflow](https://github.com/bobcermak/agentic-workflow):
+Projekt používá [agentic workflow](https://github.com/bobcermak/agentic-workflow). Je celé v `.claude/` (skills, agent, pravidla, šablony), takže po naklonování funguje bez instalace. Novou verzi workflow převezme `/update-workflow`.
 
-```
-/plugin marketplace add bobcermak/agentic-workflow
-/plugin install workflow@agentic-workflow
-```
-
-Skills projektu obnovíš příkazem `npx skills install`.
+Skills třetích stran obnovíš příkazem `npx skills install`.

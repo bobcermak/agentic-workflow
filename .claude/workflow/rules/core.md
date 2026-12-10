@@ -1,4 +1,4 @@
-Tato pravidla dodává plugin `workflow` a platí v každém sezení. Co je specifické pro projekt (účel, produkt, principy, rozhodnutí, rizika, stack, příkazy, jazyk), je v `CLAUDE.md` projektu a má přednost.
+Tato pravidla jsou součást agentic workflow v `.claude/workflow/` projektu a hook je vypíše na začátku každého sezení. Co je specifické pro projekt (účel, produkt, principy, rozhodnutí, rizika, stack, příkazy, jazyk), je v `CLAUDE.md` projektu a má přednost.
 
 ## Pojmy
 - **Projekt**: část, která má vlastní `CLAUDE.md` a `docs/`. V režimech monorepo a víc rep se mu říká **modul**.
@@ -31,13 +31,13 @@ Platí pro každý kód, který napíšeš nebo upravíš, pokud sekce `Styl kó
 ## Úkoly, sprinty a Notion
 - ID úkolů v `docs/TASKS.md` jdou postupně bez mezer: nové ID = nejvyšší existující + 1, včetně úkolů `T-xxxH`. Nic nevynechávej, nerezervuj ani nemaž.
 - Úkoly jsou ve sprintech (`## Sprint N (od až do)`) nebo v `## Backlog`. Do kterého sprintu nový úkol patří, se zeptej. Pravidla sprintů jsou v hlavičce `docs/TASKS.md`.
-- Když má `.claude/workflow.json` klíč `notionTasksDatabase`, po každé změně úkolů spusť skill `workflow:sync-notion` pro změněné úkoly. Když Notion není dostupný, řekni to jednou větou a pokračuj, zrcadlo se dohoní později.
+- Když má `.claude/workflow.json` klíč `notionTasksDatabase`, po každé změně úkolů spusť skill `sync-notion` pro změněné úkoly. Když Notion není dostupný, řekni to jednou větou a pokračuj, zrcadlo se dohoní později.
 
 ## Změna rozhodnutí
 Přidej záznam do `docs/DECISIONS.md`. Když se tím mění aktuální chování nebo klíčové rozhodnutí, uprav i dotčený spec, `docs/ARCHITECTURE.md` nebo `CLAUDE.md`.
 
 ## Skills
-Když projekt používá technologii, ke které nemáš skill, nabídni skill `workflow:add-skills`. Skills instaluj jen z oficiálních repozitářů výrobců, jen po výslovném souhlasu uživatele a po instalaci je celé zkontroluj.
+Když projekt používá technologii, ke které nemáš skill, nabídni skill `add-skills`. Skills instaluj jen z oficiálních repozitářů výrobců, jen po výslovném souhlasu uživatele a po instalaci je celé zkontroluj. Když v projektu podruhé děláš stejný postup (nasazení, vydání, migrace…), nabídni z něj vlastní skill skillem `create-skill`.
 
 ## Git
 Necommituj ani nepushuj, pokud o to uživatel výslovně nepožádá.

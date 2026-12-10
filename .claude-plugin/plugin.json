@@ -1,7 +1,7 @@
 {
   "name": "workflow",
   "displayName": "Agentic workflow",
-  "description": "Spec-driven agentic workflow pro Claude Code: setup projektu, požadavky, specy, návrh s kritikou, implementace po úkolech, architektura mezi moduly a skills podle stacku.",
+  "description": "Instalátor spec-driven agentic workflow pro Claude Code: /install-workflow nakopíruje workflow (skills, agenta, pravidla, šablony) do projektu a spustí jeho setup, /port-workflow ho převede pro jiné agenty.",
   "author": {
     "name": "bobcermak",
     "url": "https://github.com/bobcermak"
@@ -10,7 +10,6 @@
   "repository": "https://github.com/bobcermak/agentic-workflow",
   "license": "MIT",
   "keywords": ["workflow", "spec-driven", "design", "implementation", "architecture", "monorepo", "multi-repo", "skills"],
-  "skills": "./.claude/skills/",
-  "agents": ["./.claude/agents/design-critic.md"],
-  "hooks": "./.claude/hooks/hooks.json"
+  "skills": "./bootstrap/",
+  "hooks": "./bootstrap/hooks.json"
 }

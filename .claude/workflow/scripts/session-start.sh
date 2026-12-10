@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# SessionStart hook of the workflow plugin.
+# SessionStart hook of the agentic workflow copied into the project.
 # Prints the workflow rules for the project's mode and the state of the system
 # architecture. Output goes to the agent as context. Silent in projects without
 # .claude/workflow.json, except for a hint when an old copied workflow is found.
 
-plugin_root="${CLAUDE_PLUGIN_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
+workflow_root="$(cd "$(dirname "$0")/.." && pwd)"
 start="${CLAUDE_PROJECT_DIR:-$PWD}"
 
 # Find the project root: the nearest directory with .claude/workflow.json.
@@ -20,7 +20,7 @@ done
 if [ -z "$root" ]; then
   # Without workflow.json, a sync point or the old status hook means the old copied workflow.
   if [ -f "$start/.claude/workflow-sync-point" ] || [ -f "$start/.claude/hooks/architecture-status.sh" ]; then
-    echo "V projektu je stará zkopírovaná verze agentic workflow. Když uživatel pracuje s workflow nebo dokumentací, nabídni převod na plugin přes /setup-workflow."
+    echo "V projektu je stará verze agentic workflow. Když uživatel pracuje s workflow nebo dokumentací, nabídni převod přes /setup-workflow."
   fi
   exit 0
 fi
@@ -56,18 +56,18 @@ render() {
       -e "s|{{SYSTEM_DOCS}}|$system_docs|g" "$1"
 }
 
-echo "# Agentic workflow (plugin workflow), režim: $mode"
+echo "# Agentic workflow, režim: $mode"
 echo "Kořen projektu: $root"
 echo
-render "$plugin_root/.claude/rules/core.md"; echo
-if [ -f "$plugin_root/.claude/rules/$mode.md" ]; then
+render "$workflow_root/rules/core.md"; echo
+if [ -f "$workflow_root/rules/$mode.md" ]; then
   echo
-  render "$plugin_root/.claude/rules/$mode.md"; echo
+  render "$workflow_root/rules/$mode.md"; echo
 fi
 # Projects with a UI also get the frontend interaction rules.
-if bash "$plugin_root/.claude/scripts/detect-stack.sh" "$root" 2>/dev/null | grep -Eq '^role:(frontend|mobile|desktop)$'; then
+if bash "$workflow_root/scripts/detect-stack.sh" "$root" 2>/dev/null | grep -Eq '^role:(frontend|mobile|desktop)$'; then
   echo
-  render "$plugin_root/.claude/rules/frontend.md"; echo
+  render "$workflow_root/rules/frontend.md"; echo
 fi
 echo
 echo "## Stav"

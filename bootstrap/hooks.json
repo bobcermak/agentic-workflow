@@ -1,0 +1,16 @@
+{
+  "description": "Na začátku sezení v git repu bez agentic workflow nabídne jeho instalaci.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/bootstrap/install-workflow/session-check.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -6,4 +6,4 @@ Projekt má UI. Každé tlačítko a ovládací prvek, který napíšeš nebo up
 - Animace 150 až 400 ms, na dotyk pružiny. Při omezeném pohybu (Reduce Motion) zůstane změna stavu bez pohybu. Každý stav má popis pro čtečku obrazovky.
 - Každý vzor je jedna znovupoužitelná komponenta, kterou používají všechny obrazovky. Než ji napíšeš, hledej, jestli už v projektu není.
 
-Další vzory (podržet pro potvrzení, posunout pro potvrzení, plus menu, přechod do detailu, haptika, liquid glass) a postupy podle frameworku jsou ve skillu `workflow:interactions`. Když uživatel chce, aby aplikace působila živěji nebo prémiově, nabídni audit tímto skillem.
+Další vzory (podržet pro potvrzení, posunout pro potvrzení, plus menu, přechod do detailu, haptika, liquid glass) a postupy podle frameworku jsou ve skillu `interactions`. Když uživatel chce, aby aplikace působila živěji nebo prémiově, nabídni audit tímto skillem.

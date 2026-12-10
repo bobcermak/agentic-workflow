@@ -1,6 +1,6 @@
 # Katalog skills
 
-Ověřené skills z oficiálních repozitářů výrobců. Štítky (`Tag`) vrací `.claude/scripts/detect-stack.sh` pluginu. Skill se doporučí, když projekt má aspoň jeden z jeho štítků. `vždy` znamená každý projekt.
+Ověřené skills z oficiálních repozitářů výrobců. Štítky (`Tag`) vrací `.claude/workflow/scripts/detect-stack.sh`. Skill se doporučí, když projekt má aspoň jeden z jeho štítků. `vždy` znamená každý projekt.
 
 Nový řádek přidávej jen pro repo výrobce dané technologie a jen s názvem skillu, který v repu opravdu existuje (`npx skills add <repo> --list`).
 
