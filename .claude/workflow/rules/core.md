@@ -16,6 +16,9 @@ Fakt, který už je v jiném specu, neopakuj a odkaž na jeho sekci (`<spec>.md#
 
 Dokumentace popisuje, jak projekt funguje teď. Co ještě není v kódu, je označené jako `návrh`. Návrh neber jako popis aktuálního chování. Když měníš chování, uprav ve stejné změně i dotčené specy a přepiš své návrhy na platný text. Zastaralý text smaž, historie je v gitu.
 
+## Otázky
+Otázky a schválení klaď nástrojem pro otázky s možnostmi (AskUserQuestion), aby uživatel odpovídal Enterem. Doporučenou možnost dej první s „(doporučeno)“, u schválení „Schválit“. Zvolená možnost je výslovné schválení.
+
 ## Návrh a implementace
 Skills `/design` a `/implement` spouští jen uživatel. Ty je nespouštíš ani nenahrazuješ vlastním postupem.
 - Uživatel chce novou funkci nebo změnu chování popsaného ve specu či rozhraní: řekni mu, ať napíše `/design <téma>`. Bez schváleného návrhu takovou změnu neimplementuj.

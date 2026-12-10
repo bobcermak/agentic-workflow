@@ -52,7 +52,7 @@ Ukaž jeden přehled:
 - u každého commitu typu projekt: co mění a které soubory projektu se upraví, včetně převodu záznamů a mazání,
 - výchozí rozhodnutí, která jsi udělal místo otázek (sync point, konflikty sloučení, místa s `TODO(workflow)`).
 
-Pak se jednou zeptej, jestli plán provést. Uživatel může v odpovědi cokoli vyřadit nebo změnit (například přeskočit commit nebo vrátit smazaný soubor). Plán uprav podle odpovědi a dál se neptej. Dotaz bez souhlasu není schválení: odpověz a zeptej se znovu.
+Pak se jednou zeptej, jestli plán provést, nástrojem pro otázky s možnostmi (AskUserQuestion), aby uživatel odpovídal Enterem: „Provést (doporučeno)“ a „Zrušit“. Zvolená možnost je výslovné schválení. Uživatel může v odpovědi cokoli vyřadit nebo změnit (například přeskočit commit nebo vrátit smazaný soubor). Plán uprav podle odpovědi a dál se neptej. Dotaz bez souhlasu není schválení: odpověz a zeptej se znovu.
 
 ## 5. Provedení a závěr
 Po schválení proveď celý plán bez dalších dotazů: zapiš soubory workflow, převeď commity typu projekt a nakonec zapiš do `.claude/workflow-sync-point` hash cíle (jen hash, bez konce řádku). Commity, které uživatel přeskočil, se tím berou jako rozhodnuté. Když se uprostřed něco nepovede (chyba `gh`, soubor nejde zapsat), zastav se a zapiš do sync pointu jen hash posledního commitu, jehož změny jsou v projektu celé. Příští spuštění pokračuje od něj.

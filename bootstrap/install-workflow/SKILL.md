@@ -24,7 +24,7 @@ Ukaž uživateli:
 - úpravu `.claude/settings.json` (níže),
 - co bude dál: setup v projektu.
 
-Zastav se a počkej na výslovné schválení. Výjimka: stav je **nový**, žádný soubor není `skip` a uživatel už souhlasil s nabídkou instalace. Pak plán jen ve dvou větách shrň a pokračuj, jeho souhlas platí.
+Zastav se a počkej na výslovné schválení. Zeptej se nástrojem pro otázky s možnostmi (AskUserQuestion), aby uživatel odpovídal Enterem: první možnost „Schválit (doporučeno)“, u souborů `skip` i „Schválit i s přepsáním“. Zvolená možnost je výslovné schválení. Výjimka: stav je **nový**, žádný soubor není `skip` a uživatel už souhlasil s nabídkou instalace. Pak plán jen ve dvou větách shrň a pokračuj, jeho souhlas platí.
 
 ## 3. Zápis
 1. Spusť `install.sh` bez `--dry-run`, s `--force` jen když to uživatel schválil.

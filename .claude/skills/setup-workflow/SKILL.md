@@ -7,7 +7,7 @@ argument-hint: [název projektu]
 
 Nastavuješ workflow pro: $ARGUMENTS
 
-Workflow je v projektu: skills v `.claude/skills/`, agent v `.claude/agents/`, pravidla, šablony a skripty v `.claude/workflow/` kořene repa. Šablony jsou v `.claude/workflow/templates/` (`project/` pro projekt nebo modul, `system/` pro architekturu systému). Když `.claude/workflow/` chybí, řekni, ať uživatel spustí `/install-workflow` z pluginu `workflow`, a skonči. Neměň kód projektu. Nic nezapisuj, dokud uživatel neschválí návrh daného kroku. Otázky klaď po menších skupinách, ke každé řekni, co doporučuješ a proč, a nevymýšlej si odpovědi. Když je dostupný nástroj pro otázky s možnostmi, použij ho.
+Workflow je v projektu: skills v `.claude/skills/`, agent v `.claude/agents/`, pravidla, šablony a skripty v `.claude/workflow/` kořene repa. Šablony jsou v `.claude/workflow/templates/` (`project/` pro projekt nebo modul, `system/` pro architekturu systému). Když `.claude/workflow/` chybí, řekni, ať uživatel spustí `/install-workflow` z pluginu `workflow`, a skonči. Neměň kód projektu. Nic nezapisuj, dokud uživatel neschválí návrh daného kroku. Otázky klaď po menších skupinách, ke každé řekni, co doporučuješ a proč, a nevymýšlej si odpovědi. Otázky i schválení klaď nástrojem pro otázky s možnostmi (AskUserQuestion), aby uživatel odpovídal Enterem: doporučená možnost první s „(doporučeno)“, u schválení „Schválit“. Zvolená možnost je výslovné schválení. Do chatu se ptej, jen když nástroj není dostupný.
 
 ## 1. Průzkum
 Zjisti a uživateli stručně ukaž:

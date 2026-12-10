@@ -25,7 +25,7 @@ Zdroj je workflow v `${CLAUDE_PLUGIN_ROOT}`: `.claude/skills/`, `.claude/agents/
 - Nic nezapisuj, dokud uživatel neschválí plán (krok 4). Dotaz ani dílčí souhlas nejsou schválení.
 
 ## 1. Upřesnění
-Zeptej se na to, co nevíš z argumentů, a ke každé otázce řekni, co doporučuješ:
+Zeptej se na to, co nevíš z argumentů, a ke každé otázce řekni, co doporučuješ. Otázky i schválení plánu klaď nástrojem pro otázky s možnostmi (AskUserQuestion), aby uživatel odpovídal Enterem, doporučenou možnost dej první:
 - **Agent** a jeho verze. Když ho neznáš, převeď do obecného `AGENTS.md`, který čte většina agentů.
 - **Cíl**: balíček do nové složky (doporučené), nebo přímo do tohoto projektu.
 - **Režim** (single, monorepo, multirepo): v projektu ho přečti z `.claude/workflow.json`, u balíčku se zeptej, nebo převeď všechny tři a nech výběr na setupu.
