@@ -21,10 +21,13 @@ For a single project, a monorepo or a system made of many repos. Without copying
 
 ## ⚡ Installation and setup
 
-**1. Get the plugin** (once per machine). Paste into Claude Code:
+**1. Get the plugin** (once per machine). Paste these two commands into Claude Code one at a time, each as a separate message:
 
 ```text
 /plugin marketplace add bobcermak/agentic-workflow
+```
+
+```text
 /plugin install workflow@agentic-workflow
 ```
 
