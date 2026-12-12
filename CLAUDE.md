@@ -5,11 +5,11 @@ Repo agentic workflow pro Claude Code, jeho instalačního pluginu `workflow` a 
 ## Struktura
 Co je v `.claude/` (kromě `settings*.json`), se kopíruje 1:1 do `.claude/` projektu. Cesta v repu je tedy stejná jako cesta v projektu.
 - `.claude/skills/`: skills workflow, v projektu je uživatel volá jako `/<skill>`. V tomto repu je Claude Code načte jako skills projektu.
-- `.claude/agents/`: agenti workflow (`design-critic`).
+- `.claude/agents/`: agenti workflow (`design-critic` pro návrhy, `ui-critic` pro slepou kontrolu snímků UI).
 - `.claude/workflow/rules/`: pravidla, která hook na začátku sezení vypíše do kontextu. `core.md` vždy, k tomu soubor podle režimu (`single`, `monorepo`, `multirepo`) a `frontend.md` u projektů s UI. Zástupné texty `{{ARCH_REPO}}`, `{{ARCH_BRANCH}}`, `{{SYSTEM_DOCS}}` doplní hook z `.claude/workflow.json` projektu. Nejsou v `.claude/rules/`, aby je Claude Code nenačítal sám bez ohledu na režim.
-- `.claude/workflow/scripts/session-start.sh`: hook SessionStart, zapíná ho `.claude/settings.json` projektu. `detect-stack.sh`: štítky stacku pro `.claude/skills/add-skills/catalog.md`.
+- `.claude/workflow/scripts/session-start.sh`: hook SessionStart, zapíná ho `.claude/settings.json` projektu (u lokální instalace `.claude/settings.local.json`). Příkaz hooku nejdřív ověří, že skript existuje, aby hook neselhal v klonu bez workflow. `detect-stack.sh`: štítky stacku pro `.claude/skills/add-skills/catalog.md`.
 - `.claude/workflow/templates/project/`: soubory, které setup zapíše do projektu nebo modulu. `templates/system/`: architektura systému (repo architektury nebo `docs/system/` v monorepu).
-- `bootstrap/`: instalační plugin, do projektu se nekopíruje. `hooks.json` spouští `install-workflow/session-check.sh`, který v git repu bez workflow řekne agentovi, ať instalaci nabídne (odmítnutá repa si pamatuje v `~/.claude/agentic-workflow-declined`). `install-workflow/` (skill, `install.sh` kopíruje workflow, `plugin-version.sh` vrací commit pluginu), `update-workflow/` (jen odkaz na `.claude/skills/update-workflow/SKILL.md` v pluginu, postup nekopíruj) a `port-workflow/`.
+- `bootstrap/`: instalační plugin, do projektu se nekopíruje. `hooks.json` spouští `install-workflow/session-check.sh`, který v git repu bez workflow řekne agentovi, ať instalaci nabídne (odmítnutá repa si pamatuje v `~/.claude/agentic-workflow-declined`). `install-workflow/` (skill, `install.sh` kopíruje workflow a s `--local` zapíše jeho cesty do `.gitignore` projektu, `plugin-version.sh` vrací commit pluginu), `update-workflow/` (jen odkaz na `.claude/skills/update-workflow/SKILL.md` v pluginu, postup nekopíruj) a `port-workflow/`.
 - `.claude-plugin/`: `plugin.json` (manifest, `skills` ukazuje na `bootstrap/`) a `marketplace.json` (plugin je kořen repa, `source: "./"`).
 
 ## Pravidla

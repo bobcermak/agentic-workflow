@@ -41,7 +41,9 @@ Then restart Claude Code.
 
 Optionally add the project name (`/install-workflow my-app`). Without it, the name of the repo folder is used.
 
-Installation copies the workflow into the project's `.claude/` and continues straight into setup. From then on everything lives in the project: `/setup-workflow`, `/update-workflow`, `/design`, `/implement` and the rest. A teammate who clones the repo has it all without installing anything. If you decline the offer, the agent won't ask in that repo again.
+Before copying, the agent asks how to install it: **into git** (recommended, everyone who clones the repo gets it) or **only locally** (for a shared repo such as a school or team project where others don't want it: the workflow files go to `.gitignore` and the hook to `.claude/settings.local.json`). Running `/install-workflow` in a project that already has the workflow in git can switch it to the local install.
+
+Installation copies the workflow into the project's `.claude/` and continues straight into setup. From then on everything lives in the project: `/setup-workflow`, `/update-workflow`, `/design`, `/implement` and the rest. With the install into git, a teammate who clones the repo has it all without installing anything. If you decline the offer, the agent won't ask in that repo again.
 
 **3. Work.** Type `/design I want to add a CSV export`. The agent walks you through the design and writes the tasks into the sprint and into Notion. Then open a new chat and type `/implement T-xxx`.
 
@@ -57,14 +59,16 @@ Installation copies the workflow into the project's `.claude/` and continues str
 
 | | |
 |---|---|
-| 📦 **Everything in the project** | Skills, the agent, rules, templates and the hook are copied into the project's `.claude/` and versioned in its git. The plugin on your machine is only the installer. |
+| 📦 **Everything in the project** | Skills, the agent, rules, templates and the hook are copied into the project's `.claude/` and versioned in its git, or kept only on your machine with the local install. The plugin on your machine is only the installer. |
 | 🧱 **Three modes** | A single project, a monorepo with several modules, or several repos with a separate architecture repo. |
 | 🤖 **Design and implementation under control** | Only you run `/design` and `/implement`. After the design the agent recommends a new chat, so implementation starts with a clean context built only from `docs/`. It waits for your approval before every write. |
 | 🧠 **Skills by stack** | Setup detects whether you do frontend, backend, mobile or databases and offers official vendor skills. A backend project doesn't get frontend skills. |
 | 🛡️ **Safe skills** | Only official vendor repositories, installed only with your consent and with every file checked for prompt injection afterwards. |
+| 🎨 **UI that isn't slop** | Projects with a UI get rules against the defaults that give generated UI away (even spacing everywhere, three equal cards, gradient text, animation on every section, lorem ipsum). `/visual-design` picks one direction with you and checks the result with a blind critic; `/interactions` makes every button respond. |
 | 🖼️ **README like a product page** | `/readme` creates a banner, badges, app screenshots in browser and phone frames and an architecture diagram. |
 | 🏃 **Sprints and Notion** | Task IDs go up without gaps and are split into sprints. Every change is mirrored to a Notion database automatically. |
 | 🧑‍🏫 **Explains anything** | `/explain` explains code, a spec, a decision or a bug in plain language, step by step, with a drawing right in the chat. |
+| 🧩 **Your own skills and agents** | When the agent repeats a procedure, it offers to turn it into a project skill (`/create-skill`). A repeated standalone task such as a review or research becomes a subagent with its own context and minimal tools (`/create-agent`). |
 | 🔀 **Port to another agent** | `/port-workflow` converts the whole workflow for Codex, Cursor, Gemini CLI, Copilot or Windsurf. Carefully, see below. |
 | 🔄 **Updates per project** | `/update-workflow` brings the new version into one project, keeps the project's own edits and applies template changes. One plan, one approval. |
 
@@ -105,21 +109,25 @@ flowchart TB
 
 | Skill | When | Run by |
 |---|---|---|
-| `/install-workflow` | copying the workflow into a project, migrating an old version (from the plugin; the agent offers it by itself in a repo without the workflow) | the agent after your yes, or you |
+| `/install-workflow` | copying the workflow into a project (into git or only locally), switching a project to the local install, migrating an old version (from the plugin; the agent offers it by itself in a repo without the workflow) | the agent after your yes, or you |
 | `/setup-workflow` | setting up the project, filling in what is missing, migrating an old version | you |
 | `/design` | a new feature or a change in behavior | only you |
 | `/implement` | implementing an approved task, one task per new chat | only you |
 | `/readme` | a professional README with a banner, badges, device mockups and a diagram | the agent or you |
 | `/sync-notion` | mirroring tasks and sprints to Notion, connecting Notion | the agent or you |
 | `/add-skills` | skills for your stack or for a new technology | the agent or you |
+| `/visual-design` | a look that doesn't read as a template: one visual direction, tokens (type, spacing, colour, radius, motion), applied to components and screens, then checked against the tells of templated UI and by the blind `ui-critic` | the agent or you |
 | `/interactions` | buttons that respond to every tap: 14 patterns (spinner and checkmark, hold to confirm, Undo, haptics...) as components | the agent or you |
 | `/explain` | step-by-step explanation of anything, with a picture in the chat | the agent or you |
 | `/port-workflow` | converting the whole workflow for an agent other than Claude Code (from the plugin) | only you |
 | `/check-architecture` | checking that facts between modules are in the right place | you |
 | `/update-workflow` | bringing a new workflow version into this project only (also in the plugin, for a project with an old or broken copy) | you |
 | `/create-skill` | turning a procedure the project repeats into its own skill; the agent offers it by itself and writes it after your approval | the agent or you |
+| `/create-agent` | turning a repeated standalone task (review, research, tests) into the project's own subagent with its own context and minimal tools; the agent offers it by itself and writes it after your approval | the agent or you |
 
-The `design-critic` agent looks for concrete situations where the design fails, before the first line of code is written.
+You run only `/design`, `/implement` and the skills that manage the workflow itself (`/install-workflow`, `/setup-workflow`, `/update-workflow`, `/check-architecture`, `/port-workflow`). Everything else the agent starts by itself when the situation in its row comes up, and still asks before anything it installs or writes. `/implement` checks every task that changes the UI against the tells of templated UI and with `ui-critic` on its own.
+
+The `design-critic` agent looks for concrete situations where the design fails, before the first line of code is written. The `ui-critic` agent sees only screenshots and names what makes the UI look templated or generated.
 
 ## 🧱 Three modes
 
@@ -158,11 +166,11 @@ project/
 ├── README.md
 ├── .claude/
 │   ├── skills/              ← workflow skills (/design, /implement, /update-workflow...) and vendor skills
-│   ├── agents/              ← design-critic
+│   ├── agents/              ← design-critic, ui-critic and the project's own subagents (/create-agent)
 │   ├── workflow/            ← rules, templates and scripts of the workflow
 │   ├── workflow.json        ← mode and architecture
 │   ├── workflow-sync-point  ← workflow commit the project is in sync with
-│   └── settings.json        ← the session hook, allowed commands
+│   └── settings.json        ← the session hook (settings.local.json with the local install), allowed commands
 ├── docs/
 │   ├── REQUIREMENTS.md      ← requirements and acceptance criteria
 │   ├── ARCHITECTURE.md      ← overview and list of specs
@@ -253,6 +261,8 @@ Run it in the project you want to update. It changes only that project, so each 
 
 - **A project that used the workflow as a plugin**: update the plugin and run `/install-workflow` in the project. It copies the workflow in, keeps the sync point, and `/update-workflow` then applies the template changes.
 - **An old copied version** (with `architecture-status.sh`): run `/install-workflow`. It replaces the old skills, and setup removes the old hook, keeps the project-specific content and leaves `docs/` untouched.
+- **A project with the workflow in git that should keep it only locally**: run `/install-workflow` and choose the local install. It adds the workflow paths to `.gitignore`, moves the hook to `.claude/settings.local.json` and, after your approval, removes the tracked files from git with `git rm --cached` (they stay on your disk). You commit the result yourself.
+- **The hook from an older version** (`bash "$CLAUDE_PROJECT_DIR/.claude/workflow/scripts/session-start.sh"` without a check): `/update-workflow` replaces it with a command that first checks that the script exists, so a clone without the workflow no longer reports a hook error.
 
 ## 💡 Ideas for future development
 
