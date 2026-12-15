@@ -62,6 +62,7 @@ Installation copies the workflow into the project's `.claude/` and continues str
 | 📦 **Everything in the project** | Skills, the agent, rules, templates and the hook are copied into the project's `.claude/` and versioned in its git, or kept only on your machine with the local install. The plugin on your machine is only the installer. |
 | 🧱 **Three modes** | A single project, a monorepo with several modules, or several repos with a separate architecture repo. |
 | 🤖 **Design and implementation under control** | Only you run `/design` and `/implement`. After the design the agent recommends a new chat, so implementation starts with a clean context built only from `docs/`. It waits for your approval before every write. |
+| 🪙 **The right model for the task** | Skills and agents pick their own model: Opus for design and critique, Sonnet for everyday work, Haiku for mechanical steps. Wide searches go to subagents, so the main context stays small. See [Models by task](#-models-by-task). |
 | 🧠 **Skills by stack** | Setup detects whether you do frontend, backend, mobile or databases and offers official vendor skills. A backend project doesn't get frontend skills. |
 | 🛡️ **Safe skills** | Only official vendor repositories, installed only with your consent and with every file checked for prompt injection afterwards. |
 | 🎨 **UI that isn't slop** | Projects with a UI get rules against the defaults that give generated UI away (even spacing everywhere, three equal cards, gradient text, animation on every section, lorem ipsum). `/visual-design` picks one direction with you and checks the result with a blind critic; `/interactions` makes every button respond. |
@@ -128,6 +129,31 @@ flowchart TB
 You run only `/design`, `/implement` and the skills that manage the workflow itself (`/install-workflow`, `/setup-workflow`, `/update-workflow`, `/check-architecture`, `/port-workflow`). Everything else the agent starts by itself when the situation in its row comes up, and still asks before anything it installs or writes. `/implement` checks every task that changes the UI against the tells of templated UI and with `ui-critic` on its own.
 
 The `design-critic` agent looks for concrete situations where the design fails, before the first line of code is written. The `ui-critic` agent sees only screenshots and names what makes the UI look templated or generated.
+
+## 🪙 Models by task
+
+The workflow doesn't run everything on the most expensive model. Each skill and agent sets `model:` in its frontmatter, and the model applies only while it runs:
+
+| Model | Used by | Why |
+|---|---|---|
+| **Opus** | `/design`, `/check-architecture`, `/setup-workflow`, `/visual-design`, `design-critic` | decisions, architecture, critique and taste, where a mistake is expensive |
+| **Sonnet** | `/implement`, `/interactions`, `/update-workflow`, `/explain`, `/readme`, `/add-skills`, `/create-skill`, `/create-agent`, `ui-critic` | implementing an approved design and everyday work |
+| **Haiku** | `/sync-notion` | mechanical mirroring |
+
+The rules add a section **Models and tokens**: the agent hands wide searches, long logs and test output to a subagent and keeps only the conclusion, picks `haiku`, `sonnet` or `opus` for each subagent it starts, and does small tasks itself instead of starting a subagent with an empty context. `/implement` runs on Sonnet because the hard thinking already happened in `/design`. When a task turns out too big for one pass, it recommends splitting it with `/design` instead of switching to a bigger model. Outside the skills, only you switch the session's model with `/model`, and the agent suggests Sonnet when it spends a long time on mechanical work on Opus. `/create-agent` and `/create-skill` give new agents and skills the cheapest model that can handle the job.
+
+**Changing a model.** Just ask in the chat, for example "run implement on Opus" or "put design back to default". The agent writes the override into `.claude/workflow.json` and applies it:
+
+```json
+{
+  "mode": "single",
+  "model.implement": "opus",
+  "model.design-critic": "sonnet",
+  "model.visual-design": "session"
+}
+```
+
+The value is `haiku`, `sonnet`, `opus`, a full model ID, or `session` (no model of its own, the skill runs on your session's model). Removing the key returns the default. The defaults live in `.claude/workflow/models.txt`, and `.claude/workflow/scripts/apply-models.sh` writes the `model:` line of each skill and agent from both files. `/update-workflow` runs it after every update, so your choices survive new versions without merge conflicts.
 
 ## 🧱 Three modes
 
