@@ -11,6 +11,8 @@ Cíl: každé důležité tlačítko působí živě, srozumitelně a bezpečně
 
 Kód neměň, dokud uživatel neschválí, kam který vzor patří.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Průzkum
 - Framework (SwiftUI, UIKit, React Native, Expo, Flutter, web a jeho knihovna) a verze, kvůli dostupnosti API (například Liquid Glass až od iOS 26).
 - Knihovny pro animace, gesta a haptiku, které projekt už má (Reanimated, Gesture Handler, Moti, expo-haptics, Motion/Framer Motion, View Transitions…). Nové závislosti jen po souhlasu.

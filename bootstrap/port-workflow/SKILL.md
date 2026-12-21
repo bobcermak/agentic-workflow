@@ -61,6 +61,7 @@ Projdi všechny soubory zdroje a ke každému urči, kam a jak se převede:
 | `$ARGUMENTS`, `argument-hint` | Syntaxe argumentů cílového agenta, jinak „téma vezmi ze zprávy uživatele“. |
 | `.claude/workflow/...`, `${CLAUDE_PLUGIN_ROOT}/...` | Cesta ke zkopírovaným podpůrným souborům (například `.agents/workflow/templates/`). Nikde nesmí zůstat. |
 | `.claude/agents/design-critic.md` | Podagent, když ho agent umí. Jinak samostatný příkaz `design-critic` a v `design` pokyn: kritiku pusť v novém sezení s celým návrhem, aby byla nezávislá. |
+| `model:` a `.claude/workflow/models.md` | Když agent umí spustit podagenta s jiným modelem, přepiš názvy modelů na jeho. Jinak řádek `model:`, soubor i odkazy na něj vynech. |
 | `.claude/workflow/templates/`, `.claude/workflow/scripts/*.sh`, `add-skills/catalog.md` | Kopie beze změny obsahu do složky podpůrných souborů. |
 | `workflow:<skill>`, `/skill`, nástroje Claude Code (otázky s možnostmi, podagent, Skill) | Názvy a obecné ekvivalenty cílového agenta („zeptej se“, „spusť příkaz X“). |
 | `sync-notion` | Jen když agent umí MCP s Notionem, jinak vynech a v instrukcích to řekni. |

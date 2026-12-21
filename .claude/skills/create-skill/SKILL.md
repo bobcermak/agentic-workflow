@@ -9,6 +9,8 @@ Vytváříš skill projektu: $ARGUMENTS
 
 Skill zapisuješ až po výslovném schválení návrhu. Dotaz ani dílčí souhlas nejsou schválení. Když tě k tomu vede opakovaný postup a uživatel o skill nežádal, nejdřív jednou větou nabídni, co by skill dělal, a pokračuj, jen když souhlasí.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Je skill správná odpověď?
 - **Pravidlo, které platí vždy** (styl, zákaz, konvence), nepatří do skillu, ale do `CLAUDE.md` projektu. Navrhni tam řádek a skonči.
 - **Technologie s oficiálním skillem výrobce** (framework, databáze, platby): použij skill `add-skills`, nepiš vlastní.
@@ -36,6 +38,8 @@ model: <haiku na mechanický postup, sonnet na běžný, opus jen na návrh a t�
 ---
 
 <Jedna věta: co děláš, s $ARGUMENTS, když skill bere argumenty.>
+
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`. <Kdy silnější a kdy slabší model, když to u postupu dává smysl.>
 
 ## 1. <krok>
 ...

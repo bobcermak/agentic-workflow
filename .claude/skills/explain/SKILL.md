@@ -9,6 +9,8 @@ Vysvětluješ: $ARGUMENTS
 
 Když téma chybí, vezmi ho z konverzace a jednou větou ověř, že myslíš totéž co uživatel. Nic nezapisuj ani neměň, jen čti a vysvětluj.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Fakta
 - Jde o kód nebo projekt: nejdřív si přečti dotčené soubory, `CLAUDE.md` a `docs/` (spec, `DECISIONS.md`, `ARCHITECTURE.md`). Jde o knihovnu nebo službu, kterou neznáš jistě: dohledej oficiální dokumentaci.
 - Nevymýšlej. Co nevíš nebo co nejde ověřit, řekni a označ to jako odhad.

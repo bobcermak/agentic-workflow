@@ -18,7 +18,7 @@ Co je v `.claude/` (kromě `settings*.json`), se kopíruje 1:1 do `.claude/` pro
 - Výstup hooku má limit 10 000 znaků. Po změně `.claude/workflow/rules/` ověř délku: `CLAUDE_PROJECT_DIR=<testovací projekt> bash .claude/workflow/scripts/session-start.sh | wc -m`.
 - Změna v `.claude/skills/`, `.claude/agents/` nebo `.claude/workflow/` je commit typu „workflow“: `/update-workflow` ji v projektu zkopíruje a vlastní úpravy projektu zachová.
 - Změna v `.claude/workflow/templates/`, ve formátu `.claude/workflow.json`, `.claude/workflow-sync-point` nebo hooku v `.claude/settings.json` projektu je navíc commit typu „projekt“: `/update-workflow` ji převádí do dokumentace projektu. Popiš v commit message, co se mění a jak převést existující obsah.
-- Každý skill a agent workflow má model ve frontmatteru a stejný v `.claude/workflow/models.txt`. Při přidání skillu nebo změně výchozího modelu uprav obojí a ověř: `bash .claude/workflow/scripts/apply-models.sh --check .`.
+- Každý skill a agent workflow má doporučený model ve frontmatteru a stejný v `.claude/workflow/models.txt`. Skutečný model volí agent podle úkolu a `.claude/workflow/models.md`, na který každý skill odkazuje. Při přidání skillu nebo agenta nebo změně doporučeného modelu uprav frontmatter, `models.txt` i tabulku v `models.md` a ověř: `bash .claude/workflow/scripts/apply-models.sh --check .`.
 - Skripty jsou v bashi a musí běžet v Git Bash na Windows, na macOS a Linuxu. Nepoužívej `jq` ani GNU specifické přepínače.
 - Do katalogu skills přidávej jen oficiální repozitáře výrobců a jen skills, které v repu opravdu existují.
 - Nepoužívej dlouhé pomlčky (— ani –). Místo nich čárka, dvojtečka, tečka nebo spojovník.

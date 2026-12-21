@@ -9,6 +9,8 @@ Tvoříš README projektu. Zdůraznit: $ARGUMENTS
 
 Nic nepřepisuj bez schválení. Piš v jazyce dokumentace projektu (sekce `Jazyk` v `CLAUDE.md`, jinak se zeptej). Fakta ber z kódu a `docs/`, nic si nevymýšlej: funkce, příkazy a stack musí odpovídat skutečnosti.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Průzkum
 - Přečti `CLAUDE.md`, stávající `README.md`, `docs/ARCHITECTURE.md`, `docs/REQUIREMENTS.md`, manifesty (`package.json`, `pyproject.toml`…), licenci a skripty pro spuštění.
 - Zjisti typ projektu: web nebo aplikace s UI, mobilní aplikace, API, knihovna, CLI. Podle toho zvol vizuály (krok 3).

@@ -11,6 +11,8 @@ Přečti `.claude/workflow.json`. V režimu `single` řekni uživateli, že proj
 
 Neměň kód. Nic nezapisuj, dokud uživatel neschválí plán.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Příprava
 Najdi architekturu systému podle pravidel workflow pro režim projektu (u víc rep aktualizuj klon). Přečti z ní `README.md`, `CLAUDE.md`, `DECISIONS.md`, stránku tohoto modulu a stránky modulů, se kterými komunikuje. V modulu přečti `CLAUDE.md`, `README.md`, `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/specs/` a `docs/TASKS.md`. V monorepu se zeptej, který modul kontrolovat, nebo projdi všechny.
 

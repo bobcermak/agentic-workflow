@@ -11,6 +11,8 @@ Cíl: rozhraní, které působí rozhodnutě a patří k tomuto produktu, ne k p
 
 Kód neměň, dokud uživatel neschválí směr a tokeny. Otázky i schválení klaď nástrojem pro otázky s možnostmi (AskUserQuestion), doporučená možnost první s „(doporučeno)“.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Průzkum
 - Framework, knihovna komponent a kde jsou tokeny (Tailwind config, CSS proměnné, theme v RN nebo Flutteru, asset katalog v SwiftUI).
 - Co už je rozhodnuté: logo, barvy značky, písmo, design systém, `docs/` a sekce `Produkt` v `CLAUDE.md` (pro koho produkt je a k čemu).

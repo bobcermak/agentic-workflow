@@ -9,6 +9,8 @@ Přenášíš novou verzi workflow do tohoto projektu. Workflow je zkopírované
 
 **Ptáš se jen jednou.** Nejdřív vše zjistíš a připravíš (kroky 1 až 3) bez zápisu a bez otázek, pak ukážeš jeden plán a počkáš na schválení (krok 4). Po schválení vše provedeš bez dalších dotazů (krok 5). Kde by ses jinak ptal, použij výchozí rozhodnutí z tohoto postupu a v plánu ho uveď, ať ho uživatel může změnit v té jediné odpovědi. Neměň kód projektu.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Příprava
 - Přečti `.claude/workflow.json` a `.claude/workflow-sync-point`. Když `workflow.json` neexistuje, doporuč `/setup-workflow` a skonči. Když chybí `.claude/workflow/`, projekt používá workflow jako plugin: doporuč `/install-workflow` z pluginu `workflow` a skonči.
 - Repo workflow je `workflowRepo` z `.claude/workflow.json`, výchozí `bobcermak/agentic-workflow`. Když klíč chybí, doplň ho do plánu. Hlavní větev zjisti přes GitHub.

@@ -1,6 +1,7 @@
-# Výchozí model skills a agentů workflow: <název> <haiku|sonnet|opus|session>
+# Doporučený model skills a agentů workflow: <název> <haiku|sonnet|opus|session>
+# Agent ho podle náročnosti úkolu může změnit tím, že práci předá subagentovi s jiným modelem, kritéria jsou v models.md.
 # session = bez řádku model:, běží na modelu sezení.
-# Projekt to mění klíčem "model.<název>" v .claude/workflow.json, ne tady.
+# Pevný model nastaví projekt klíčem "model.<název>" v .claude/workflow.json, ne tady.
 # Pak spusť: bash .claude/workflow/scripts/apply-models.sh
 add-skills sonnet
 check-architecture opus

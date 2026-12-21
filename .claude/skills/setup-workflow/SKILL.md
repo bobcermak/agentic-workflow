@@ -10,6 +10,8 @@ Nastavuješ workflow pro: $ARGUMENTS
 
 Workflow je v projektu: skills v `.claude/skills/`, agent v `.claude/agents/`, pravidla, šablony a skripty v `.claude/workflow/` kořene repa. Šablony jsou v `.claude/workflow/templates/` (`project/` pro projekt nebo modul, `system/` pro architekturu systému). Když `.claude/workflow/` chybí, řekni, ať uživatel spustí `/install-workflow` z pluginu `workflow`, a skonči. Neměň kód projektu. Nic nezapisuj, dokud uživatel neschválí návrh daného kroku. Otázky klaď po menších skupinách, ke každé řekni, co doporučuješ a proč, a nevymýšlej si odpovědi. Otázky i schválení klaď nástrojem pro otázky s možnostmi (AskUserQuestion), aby uživatel odpovídal Enterem: doporučená možnost první s „(doporučeno)“, u schválení „Schválit“. Zvolená možnost je výslovné schválení. Do chatu se ptej, jen když nástroj není dostupný.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Průzkum
 Zjisti a uživateli stručně ukaž:
 - jestli existuje `.claude/workflow.json` (workflow už je nastavené, pokračuj krokem 5 a doplň jen to, co chybí),
@@ -108,7 +110,7 @@ Uveď změněné soubory (u multirepo zvlášť v repu architektury), co zůstal
 - `/create-skill` udělá z opakovaného postupu vlastní skill projektu (agent ho nabízí i sám),
 - `/create-agent` udělá z opakovaného samostatného úkolu (recenze, průzkum, testy) vlastního subagenta projektu (agent ho nabízí i sám),
 - `/sync-notion` dorovná úkoly v Notionu (běží i samo po každé změně úkolů),
-- každý skill a agent workflow má svůj model (Opus na návrh, Sonnet na implementaci, Haiku na Notion); jiný model stačí říct v chatu, například „implement chci na Opusu“,
+- každý skill a agent workflow má doporučený model (Opus na návrh, Sonnet na implementaci, Haiku na Notion) a agent ho mění podle náročnosti úkolu, těžkou implementaci třeba předá Opusu; pevný model stačí říct v chatu, například „implement chci na Opusu“,
 - `/check-architecture` hlídá, že fakta mezi moduly jsou na správném místě (monorepo, multirepo).
 
 Připomeň commit; u multirepo nejdřív repo architektury, pak modul. Při lokální instalaci řekni, že soubory workflow v `.gitignore` se necommitují, commituje se jen dokumentace projektu.

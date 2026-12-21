@@ -9,6 +9,8 @@ Vytváříš subagenta projektu: $ARGUMENTS
 
 Agenta zapisuješ až po výslovném schválení návrhu. Dotaz ani dílčí souhlas nejsou schválení. Když tě k tomu vede opakovaný úkol a uživatel o agenta nežádal, nejdřív jednou větou nabídni, co by agent dělal, a pokračuj, jen když souhlasí. Otázky i schválení klaď nástrojem pro otázky s možnostmi (AskUserQuestion), doporučená možnost první s „(doporučeno)“. Do chatu se ptej, jen když nástroj není dostupný.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Je agent správná odpověď?
 Subagent běží v samostatném kontextu, nevidí konverzaci a vrací jen výsledek. Hodí se, když úkol:
 - čte hodně souborů nebo výstupu, který hlavní konverzace nepotřebuje (průzkum, logy, testy),
@@ -53,7 +55,7 @@ model: <haiku, sonnet nebo opus>
 Pravidla obsahu:
 - Krátce a konkrétně: cesty a příkazy z projektu, žádné obecné rady.
 - Vždy uveď `tools`. Bez něj agent dostane všechny nástroje hlavního agenta.
-- Vždy uveď `model`, nejlevnější, který úkol zvládne: `haiku` na průzkum, hledání a jednoduché kontroly, `sonnet` na recenze, testy a běžný kód, `opus` jen na kritiku návrhu, bezpečnost a těžké ladění. Bez něj agent běží na modelu hlavního sezení.
+- Vždy uveď `model`, nejlevnější, který úkol zvládne: `haiku` na průzkum, hledání a jednoduché kontroly, `sonnet` na recenze, testy a běžný kód, `opus` jen na kritiku návrhu, bezpečnost a těžké ladění. Bez něj agent běží na modelu hlavního sezení. Je to doporučený model: když se náročnost úkolů liší, napiš do `description`, kdy agenta spustit s jiným parametrem `model`.
 - Výstup musí jít použít bez dalšího čtení: hlavní agent vidí jen výsledek, ne práci agenta.
 - Žádné tajné údaje, tokeny, absolutní cesty z tohoto počítače, stahování a spouštění skriptů z internetu, URL mimo oficiální domény výrobců.
 - Jazyk podle sekce `Jazyk` v `CLAUDE.md`, příkazy a kód beze změny. Žádné dlouhé pomlčky.

@@ -12,6 +12,8 @@ Když téma chybí, vezmi ho z konverzace a ověř ho jednou větou s uživatele
 
 Neměň kód. Návrh zapisuj rovnou na místa, kde bude platit, jako návrh podle `docs/specs/_template.md`. Otázky uživateli klaď po jedné a ke každé řekni, co doporučuješ a proč. Nevymýšlej si odpovědi.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Příprava
 Přečti tabulku speců v `docs/ARCHITECTURE.md`, specy, které se tématu týkají, `docs/REQUIREMENTS.md`, `docs/DECISIONS.md`, `docs/TASKS.md` a související kód. Když se změna dotkne komunikace s jiným modulem, přečti i architekturu systému podle pravidel workflow pro režim projektu.
 

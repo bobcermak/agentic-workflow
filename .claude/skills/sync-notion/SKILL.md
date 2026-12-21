@@ -9,6 +9,8 @@ Zrcadlíš úkoly do Notionu. Jen tyto úkoly (prázdné = všechny): $ARGUMENTS
 
 Zdrojem pravdy je `docs/TASKS.md`. Do Notionu jen zapisuješ, nikdy z něj neměň `TASKS.md`. Když se Notion od souboru liší, přepiš Notion podle souboru.
 
+Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
+
 ## 1. Příprava
 - Přečti `.claude/workflow.json`. Bez klíče `notionTasksDatabase` řekni, že Notion není nastavený, nabídni jeho nastavení (krok 2) a jinak skonči.
 - Zjisti, jestli jsou dostupné nástroje Notion MCP (vyhledání, načtení stránky nebo databáze, vytvoření a úprava stránek). Když nejsou, postupuj podle kroku 2. Když se připojit nepodaří, řekni uživateli, že Notion není aktuální a že ho dohoní další spuštění tohoto skillu, a skonči. `TASKS.md` je platný i bez Notionu.

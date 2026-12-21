@@ -25,8 +25,11 @@ Zastav se a řekni uživateli proč, když úkol nebo jeho rodič:
 ## 2. Příprava
 Přečti návrhy úkolu (specy, které mají ve `Vazby` úkol, u podúkolu jeho rodiče; podúkol implementuje jen návrhy uvedené ve svém `Rozsah`), kritéria z `Vazby`, dotčené specy, rozhodnutí a související kód. Když úkol používá rozhraní, které je v architektuře systému ve stavu `návrh`, zeptej se uživatele, jestli proti němu implementovat.
 
+### Volba modelu
+Teď, když úkol znáš, zvol model podle `.claude/workflow/models.md` a jednou větou řekni volbu a důvod. Jasný postup s podobným kódem v projektu implementuj sám. Náročný úkol nebo jeho náročnou část předej v kroku 3 subagentovi na Opusu: do promptu dej ID úkolu, cesty ke specům, kritériím a souvisejícímu kódu a celý krok 3. Návrh měnit nesmí. Kroky 4 až 6 děláš ty.
+
 ## 3. Implementace
-Pro každé kritérium z `Vazby` nejdřív napiš test a ověř, že selže. Pak implementuj, dokud test neprojde. Kritérium, které nejde ověřit automatickým testem, ověř postupem z jeho `Ověření` a do `Ověření → Výsledek` zapiš jak. Spusť všechny kontroly ze sekce `Příkazy` v `CLAUDE.md`. Přeskočený test neber jako úspěch. Když kontroly opakovaně selhávají a příčina není jasná, zastav se a řekni to uživateli.
+Pro každé kritérium z `Vazby` nejdřív napiš test a ověř, že selže. Pak implementuj, dokud test neprojde. Kritérium, které nejde ověřit automatickým testem, ověř postupem z jeho `Ověření` a do `Ověření → Výsledek` zapiš jak. Spusť všechny kontroly ze sekce `Příkazy` v `CLAUDE.md`. Přeskočený test neber jako úspěch. Když kontroly opakovaně selhávají a příčina není jasná, předej ladění jednou subagentovi na Opusu (pokud na Opusu ještě neběželo a model neurčil uživatel). Když nepomůže, zastav se a řekni to uživateli.
 
 Když používáš knihovnu nebo službu, ke které je v projektu skill, řiď se jím. Tlačítka a ovládací prvky stav podle `patterns.md` skillu `interactions` a použij komponenty vzorů, které už projekt má. Vzhled stav z tokenů a specu vzhledu projektu (`docs/specs/vzhled.md`, když existuje) a vyhni se znakům z `.claude/skills/visual-design/tells.md`.
 

@@ -44,9 +44,9 @@ Když projekt používá technologii, ke které nemáš skill, nabídni skill `a
 
 ## Modely a tokeny
 - Hledání napříč kódem, dlouhé logy a výstupy testů svěř subagentovi a do kontextu si vezmi jen závěr. Malý úkol (pár souborů) udělej sám, subagent začíná bez kontextu a načítá ho znovu.
-- Subagentovi bez `model` ve frontmatteru zadej model: `haiku` na hledání a mechanické úkoly, `sonnet` na běžný kód a testy, `opus` jen na návrh, kritiku a těžké ladění.
-- Skills workflow si model volí samy. Mimo ně model sezení přepíná jen uživatel přes `/model`: když dlouho děláš mechanickou práci na Opusu, doporuč Sonnet.
-- Chce-li uživatel jiný model skillu nebo agenta, zapiš do `.claude/workflow.json` klíč `"model.<název>": "haiku|sonnet|opus|session"` (výchozí: klíč smaž) a spusť `bash .claude/workflow/scripts/apply-models.sh`. Frontmatter neměň ručně.
+- Model ve frontmatteru je jen doporučený. U každého skillu, agenta i úkolu mimo ně ho zvol podle náročnosti: `haiku` hledání a mechanika, `sonnet` běžný kód a testy, `opus` návrh, kritika, nejasný nebo rizikový kód. Postup a kritéria: `.claude/workflow/models.md`.
+- Svůj model nezměníš, práci předej subagentovi s parametrem `model`. Model sezení přepíná uživatel přes `/model`.
+- Chce-li uživatel pevný model, zapiš do `.claude/workflow.json` klíč `"model.<název>": "haiku|sonnet|opus|session"` (zrušení: klíč smaž) a spusť `bash .claude/workflow/scripts/apply-models.sh`. Takový model neměň, ani frontmatter ručně.
 
 ## Git
 Necommituj ani nepushuj, pokud o to uživatel výslovně nepožádá.
