@@ -8,4 +8,6 @@ Projekt má UI. Každé tlačítko a ovládací prvek, který napíšeš nebo up
 
 Vzhled bez šablony: vycházej z tokenů projektu, ne z výchozích hodnot knihovny. Mezery tvoří skupiny (mezi skupinami aspoň dvojnásobek), typografická škála má výrazné skoky, jedna akcentní barva s účelem. Bez gradientového textu, emoji v nadpisech, mřížky tří stejných karet, všeho na střed a animace na každé sekci. Texty a ukázková data jsou skutečné, žádné lorem ipsum. Plný seznam je v `.claude/skills/visual-design/tells.md`. Když UI působí genericky nebo uživatel chce nový vzhled, nabídni skill `visual-design`.
 
+Když uživatel pošle obrázek, video nebo odkaz jako vzor vzhledu nebo chování, ulož ho skillem `inspiration`. Když není jasné, jestli jde o vzor, chybu, nebo kontext, zeptej se. Inspirace jsou v `docs/inspiration/INDEX.md`.
+
 Další vzory (podržet pro potvrzení, posunout pro potvrzení, plus menu, přechod do detailu, haptika, liquid glass) a postupy podle frameworku jsou ve skillu `interactions`. Když uživatel chce, aby aplikace působila živěji nebo prémiově, nabídni audit tímto skillem.

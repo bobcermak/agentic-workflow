@@ -10,6 +10,7 @@ create-skill sonnet
 design opus
 explain sonnet
 implement sonnet
+inspiration sonnet
 interactions sonnet
 readme sonnet
 setup-workflow opus

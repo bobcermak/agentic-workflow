@@ -15,6 +15,8 @@ Platí pro všechny skills a agenty workflow. Model ve frontmatteru je doporuče
 - `sonnet`: běžný kód, testy, texty, práce podle hotového návrhu nebo vzoru.
 - `opus`: návrh, kritika, nejasná příčina, bezpečnost, peníze, nevratné změny, protichůdné podklady.
 
+Názvy `haiku`, `sonnet` a `opus` jsou zkratky rodin. Claude Code je převede na nejnovější model rodiny, takže nová verze se použije sama a workflow se kvůli ní nemění. Pevnou verzi nastaví jen plné ID modelu (`claude-...`) v klíči `model.<název>` v `.claude/workflow.json`. Rodina bez zkratky jde zadat jen plným ID.
+
 ## Skills
 | Skill | Doporučený | Silnější, když | Slabší na |
 |---|---|---|---|
@@ -25,6 +27,7 @@ Platí pro všechny skills a agenty workflow. Model ve frontmatteru je doporuče
 | `design` | opus | - | Haiku nebo Sonnet: průzkum kódu a dokumentace |
 | `explain` | sonnet | Opus: souběh, algoritmus, tok přes víc modulů nebo chyba s nejasnou příčinou | Haiku: hledání ve velkém kódu |
 | `implement` | sonnet | Opus: souběh, transakce, složité stavy, bezpečnost, oprávnění, platby, nevratná migrace dat, vlastní algoritmus, zásah do víc propojených částí, nejasná příčina chyby | Haiku: hledání a dlouhé výstupy testů |
+| `inspiration` | sonnet | Opus: odvození principů z mnoha inspirací | - |
 | `interactions` | sonnet | Opus: gesta, navazující animace, optimistické změny s vracením stavu, problém s výkonem | Haiku: soupis ovládacích prvků ve velké aplikaci |
 | `readme` | sonnet | Opus: projekt o víc modulech, jehož architekturu docs nepopisují | Haiku: sběr faktů z kódu |
 | `setup-workflow` | opus | - | Haiku nebo Sonnet: průzkum existujícího kódu. Sonnet: převod staré dokumentace podle jasného předpisu |

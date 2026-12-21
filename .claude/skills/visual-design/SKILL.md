@@ -16,6 +16,7 @@ Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/
 ## 1. Průzkum
 - Framework, knihovna komponent a kde jsou tokeny (Tailwind config, CSS proměnné, theme v RN nebo Flutteru, asset katalog v SwiftUI).
 - Co už je rozhodnuté: logo, barvy značky, písmo, design systém, `docs/` a sekce `Produkt` v `CLAUDE.md` (pro koho produkt je a k čemu).
+- Inspirace v `docs/inspiration/INDEX.md`, když existuje: principy a položky, které se týkají tématu (co se líbí, co nebrat). Soubory položek si prohlédni.
 - Hlavní obrazovky a co na nich uživatel dělá: čte, vyplňuje, porovnává, rychle ťuká. Z toho plyne hustota.
 - Současný stav: vyfoť hlavní obrazovky (telefon i desktop, světlý i tmavý motiv) a projdi je podle [tells.md](tells.md). Ukaž nálezy s místem, kde jsou.
 - Když existují skills `frontend-design`, `web-design-guidelines` nebo skills frameworku, řiď se jimi. Když chybí, nabídni `add-skills`.
@@ -30,7 +31,7 @@ Navrhni dva nebo tři různé směry, každý jedním odstavcem odvozeným z pro
 - pohyb: kolik ho je a na co,
 - jedna věc, podle které aplikaci poznáš (výrazný typ nadpisů, práce s fotkami, mřížka, barva stavu).
 
-Doporuč jeden a řekni proč. Uživatel vybere jeden. Když chce „něco z každého“, vezmi celý jeden směr a z druhého jen jednu konkrétní věc (například písmo) a řekni to.
+Když existují inspirace, aspoň jeden směr z nich vychází a odkazuje na položky (`I-xxx`), ale nekopíruje je: bere princip, ne cizí vzhled. Doporuč jeden a řekni proč. Uživatel vybere jeden. Když chce „něco z každého“, vezmi celý jeden směr a z druhého jen jednu konkrétní věc (například písmo) a řekni to.
 
 ## 3. Tokeny
 Ze zvoleného směru navrhni tokeny v systému projektu (žádné hodnoty natvrdo v komponentách):

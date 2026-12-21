@@ -15,7 +15,7 @@ Neměň kód. Návrh zapisuj rovnou na místa, kde bude platit, jako návrh podl
 Model: doporučený je ve frontmatteru, skutečný zvol podle úkolu a `.claude/workflow/models.md`.
 
 ## 1. Příprava
-Přečti tabulku speců v `docs/ARCHITECTURE.md`, specy, které se tématu týkají, `docs/REQUIREMENTS.md`, `docs/DECISIONS.md`, `docs/TASKS.md` a související kód. Když se změna dotkne komunikace s jiným modulem, přečti i architekturu systému podle pravidel workflow pro režim projektu.
+Přečti tabulku speců v `docs/ARCHITECTURE.md`, specy, které se tématu týkají, `docs/REQUIREMENTS.md`, `docs/DECISIONS.md`, `docs/TASKS.md` a související kód. Když existuje `docs/inspiration/INDEX.md`, přečti položky k tématu a ve specu na ně odkaž (`I-xxx`) tam, kde z nich návrh vychází. Když se změna dotkne komunikace s jiným modulem, přečti i architekturu systému podle pravidel workflow pro režim projektu.
 
 ## 2. Rozsah
 Zeptej se, co má změna dělat a co je mimo rozsah. Pak urči velikost a ověř ji s uživatelem:

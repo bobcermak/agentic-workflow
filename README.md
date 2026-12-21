@@ -65,7 +65,7 @@ Installation copies the workflow into the project's `.claude/` and continues str
 | 🪙 **The right model for the task** | Every skill and agent has a recommended model, and the agent adjusts it to the task: `/implement` handles a routine task on Sonnet and hands a hard one to Opus. Wide searches go to subagents, so the main context stays small. See [Models by task](#-models-by-task). |
 | 🧠 **Skills by stack** | Setup detects whether you do frontend, backend, mobile or databases and offers official vendor skills. A backend project doesn't get frontend skills. |
 | 🛡️ **Safe skills** | Only official vendor repositories, installed only with your consent and with every file checked for prompt injection afterwards. |
-| 🎨 **UI that isn't slop** | Projects with a UI get rules against the defaults that give generated UI away (even spacing everywhere, three equal cards, gradient text, animation on every section, lorem ipsum). `/visual-design` picks one direction with you and checks the result with a blind critic; `/interactions` makes every button respond. |
+| 🎨 **UI that isn't slop** | Projects with a UI get rules against the defaults that give generated UI away (even spacing everywhere, three equal cards, gradient text, animation on every section, lorem ipsum). Screenshots, videos and links you paste as inspiration are saved by `/inspiration` with what exactly you like, and `/visual-design` and `/design` build on them. `/visual-design` picks one direction with you and checks the result with a blind critic; `/interactions` makes every button respond. |
 | 🖼️ **README like a product page** | `/readme` creates a banner, badges, app screenshots in browser and phone frames and an architecture diagram. |
 | 🏃 **Sprints and Notion** | Task IDs go up without gaps and are split into sprints. Every change is mirrored to a Notion database automatically. |
 | 🧑‍🏫 **Explains anything** | `/explain` explains code, a spec, a decision or a bug in plain language, step by step, with a drawing right in the chat. |
@@ -118,6 +118,7 @@ flowchart TB
 | `/sync-notion` | mirroring tasks and sprints to Notion, connecting Notion | the agent or you |
 | `/add-skills` | skills for your stack or for a new technology | the agent or you |
 | `/visual-design` | a look that doesn't read as a template: one visual direction, tokens (type, spacing, colour, radius, motion), applied to components and screens, then checked against the tells of templated UI and by the blind `ui-critic` | the agent or you |
+| `/inspiration` | saving screenshots, videos and links you send as inspiration into `docs/inspiration/` with a catalog of what exactly to take, what to leave and where it was used; overview, recurring principles, cleanup | the agent or you |
 | `/interactions` | buttons that respond to every tap: 14 patterns (spinner and checkmark, hold to confirm, Undo, haptics...) as components | the agent or you |
 | `/explain` | step-by-step explanation of anything, with a picture in the chat | the agent or you |
 | `/port-workflow` | converting the whole workflow for an agent other than Claude Code (from the plugin) | only you |
@@ -137,7 +138,7 @@ The workflow doesn't run everything on the most expensive model. Each skill and 
 | Recommended model | Used by | Why |
 |---|---|---|
 | **Opus** | `/design`, `/check-architecture`, `/setup-workflow`, `/visual-design`, `design-critic` | decisions, architecture, critique and taste, where a mistake is expensive |
-| **Sonnet** | `/implement`, `/interactions`, `/update-workflow`, `/explain`, `/readme`, `/add-skills`, `/create-skill`, `/create-agent`, `ui-critic` | implementing an approved design and everyday work |
+| **Sonnet** | `/implement`, `/interactions`, `/inspiration`, `/update-workflow`, `/explain`, `/readme`, `/add-skills`, `/create-skill`, `/create-agent`, `ui-critic` | implementing an approved design and everyday work |
 | **Haiku** | `/sync-notion` | mechanical mirroring |
 
 **The agent adjusts it to the task, in every skill and agent.** It reads the task first, then picks the model. A running skill can't switch its own model, so the agent hands the part that needs another one to a subagent and tells you why. For example:

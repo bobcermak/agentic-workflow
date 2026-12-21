@@ -106,7 +106,7 @@ Uveď změněné soubory (u multirepo zvlášť v repu architektury), co zůstal
 - změny chování navrhuješ příkazem `/design <téma>`, schválený úkol implementuješ v novém chatu příkazem `/implement T-xxx`,
 - `/update-workflow` převezme do tohoto projektu novou verzi workflow (skills, pravidla, šablony), jiných projektů se nedotkne,
 - `/readme` vytvoří profesionální README s mockupy,
-- u projektu s UI: `/visual-design` navrhne vzhled, který nepůsobí šablonovitě, a `/interactions` odezvu tlačítek,
+- u projektu s UI: `/visual-design` navrhne vzhled, který nepůsobí šablonovitě, a `/interactions` odezvu tlačítek, `/inspiration` uloží screenshoty, videa a odkazy, které pošleš jako vzor,
 - `/create-skill` udělá z opakovaného postupu vlastní skill projektu (agent ho nabízí i sám),
 - `/create-agent` udělá z opakovaného samostatného úkolu (recenze, průzkum, testy) vlastního subagenta projektu (agent ho nabízí i sám),
 - `/sync-notion` dorovná úkoly v Notionu (běží i samo po každé změně úkolů),

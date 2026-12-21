@@ -64,6 +64,7 @@ Projdi všechny soubory zdroje a ke každému urči, kam a jak se převede:
 | `model:` a `.claude/workflow/models.md` | Když agent umí spustit podagenta s jiným modelem, přepiš názvy modelů na jeho. Jinak řádek `model:`, soubor i odkazy na něj vynech. |
 | `.claude/workflow/templates/`, `.claude/workflow/scripts/*.sh`, `add-skills/catalog.md` | Kopie beze změny obsahu do složky podpůrných souborů. |
 | `workflow:<skill>`, `/skill`, nástroje Claude Code (otázky s možnostmi, podagent, Skill) | Názvy a obecné ekvivalenty cílového agenta („zeptej se“, „spusť příkaz X“). |
+| `inspiration/extract-pasted-images.sh` | Čte přepis sezení Claude Code, jinde nefunguje. Vynech ho a v `inspiration` u vloženého obrázku vždy požádej o soubor nebo cestu. |
 | `sync-notion` | Jen když agent umí MCP s Notionem, jinak vynech a v instrukcích to řekni. |
 | `update-workflow`, části `setup-workflow` o `/install-workflow` a hooku | Vynech. Aktualizace = znovu spustit `/port-workflow` po aktualizaci pluginu. |
 | `add-skills` | Ponech, jen s instalací skills pro cílového agenta (ověř, jestli ji `npx skills` podporuje). Bezpečnostní kontroly skills převeď beze změny. |
